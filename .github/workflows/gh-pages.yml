@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        working-directory: paraleloweb
+        run: npm ci
+
+      - name: Build and export static site
+        working-directory: paraleloweb
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npm run build && npm run export
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: paraleloweb/out
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v1

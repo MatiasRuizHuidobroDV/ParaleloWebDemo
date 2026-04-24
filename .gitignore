@@ -1,0 +1,3 @@
+# Ignore brand assets and helper scripts not required in source control
+MANUAL DE MARCA PARALELO.pdf
+extract_pdf.py
