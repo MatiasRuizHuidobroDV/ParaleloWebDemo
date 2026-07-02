@@ -12,7 +12,7 @@ import {
   Layers,
 } from 'lucide-react';
 
-const iconMap: { [key: string]: React.ComponentType<{ size: number }> } = {
+const iconMap: { [key: string]: React.ComponentType<{ size: number; className?: string }> } = {
   Palette,
   Code,
   Film,
