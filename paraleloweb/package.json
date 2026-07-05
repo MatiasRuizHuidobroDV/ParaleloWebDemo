@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/copy-portfolio.js",
     "build": "next build",
     "export": "next export",
     "start": "next start",
