@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: 'export',
   basePath,
-  assetPrefix: basePath || undefined,
 };
 
 export default nextConfig;

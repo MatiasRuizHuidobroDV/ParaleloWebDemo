@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { useRouter } from 'next/router';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { Play } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../constants';
 
@@ -12,6 +12,10 @@ export default function Portfolio() {
   const [selected, setSelected] = useState<number | null>(null);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+
+  const router = useRouter();
+  const basePath = router.basePath || '';
+  const assetSrc = (path: string) => basePath ? `${basePath}/${path}` : path;
 
   const categories = [
     'Todos',
@@ -94,9 +98,9 @@ export default function Portfolio() {
 
                 <div className="w-full h-64 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
                   {project.mediaType === 'image' ? (
-                    <img src={project.src} alt="" className="w-full h-full object-cover" />
+                    <img src={assetSrc(project.src)} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <video src={project.src} className="w-full h-full object-cover" />
+                    <video src={assetSrc(project.src)} className="w-full h-full object-cover" />
                   )}
 
                   {project.mediaType === 'video' && (
@@ -140,9 +144,9 @@ export default function Portfolio() {
                 </div>
                 <div className="flex-1 overflow-auto bg-black flex items-center justify-center">
                   {selectedProject.mediaType === 'image' ? (
-                    <img src={selectedProject.src} alt="" className="max-h-[70vh] w-auto object-contain" />
+                    <img src={assetSrc(selectedProject.src)} alt="" className="max-h-[70vh] w-auto object-contain" />
                   ) : (
-                    <video src={selectedProject.src} controls autoPlay className="max-h-[70vh] w-full" />
+                    <video src={assetSrc(selectedProject.src)} controls autoPlay className="max-h-[70vh] w-full" />
                   )}
                 </div>
               </motion.div>
