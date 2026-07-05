@@ -14,18 +14,11 @@ export default function Header() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              {[PARALELO_COLORS.cyan, PARALELO_COLORS.pink, PARALELO_COLORS.green].map(
-                (color, i) => (
-                  <div
-                    key={i}
-                    className="w-3 h-3 rounded-full shadow-lg"
-                    style={{ backgroundColor: color }}
-                  />
-                )
-              )}
-            </div>
-            <span className="text-xl font-bold font-display text-white">PARALELO</span>
+            <img
+              src="logo-paralelo.svg"
+              alt="Paralelo"
+              className="h-8 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}

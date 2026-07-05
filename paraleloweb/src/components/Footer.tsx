@@ -184,26 +184,14 @@ export default function Footer() {
           >
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-2 mb-6"
+              className="mb-6"
             >
-              {[PARALELO_COLORS.cyan, PARALELO_COLORS.pink, PARALELO_COLORS.green].map(
-                (color, i) => (
-                  <motion.div
-                    key={i}
-                    whileHover={{ scale: 1.2, rotate: 10 }}
-                    transition={{ duration: 0.3, delay: i * 0.1 }}
-                    className="w-4 h-4 rounded-full shadow-lg"
-                    style={{ backgroundColor: color }}
-                  />
-                )
-              )}
+              <img
+                src="logo-paralelo.svg"
+                alt="Paralelo"
+                className="h-10 w-auto"
+              />
             </motion.div>
-            <motion.h3
-              whileHover={{ scale: 1.02 }}
-              className="text-2xl font-bold mb-4 font-display"
-            >
-              PARALELO
-            </motion.h3>
             <p className="text-gray-400 leading-relaxed">
               Diseño multimedia que vive en mundos paralelos.
               <motion.span

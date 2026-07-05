@@ -100,7 +100,7 @@ export default function Portfolio() {
                   {project.mediaType === 'image' ? (
                     <img src={assetSrc(project.src)} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <video src={assetSrc(project.src)} className="w-full h-full object-cover" />
+                    <video src={assetSrc(project.src)} autoPlay muted playsInline loop className="w-full h-full object-cover" />
                   )}
 
                   {project.mediaType === 'video' && (
@@ -146,7 +146,7 @@ export default function Portfolio() {
                   {selectedProject.mediaType === 'image' ? (
                     <img src={assetSrc(selectedProject.src)} alt="" className="max-h-[70vh] w-auto object-contain" />
                   ) : (
-                    <video src={assetSrc(selectedProject.src)} controls autoPlay className="max-h-[70vh] w-full" />
+                    <video src={assetSrc(selectedProject.src)} controls autoPlay muted playsInline className="max-h-[70vh] w-full" />
                   )}
                 </div>
               </motion.div>
