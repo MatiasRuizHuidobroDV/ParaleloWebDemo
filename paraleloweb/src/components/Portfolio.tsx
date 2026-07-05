@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { Play } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../constants';
 
 export default function Portfolio() {
@@ -101,14 +100,6 @@ export default function Portfolio() {
                     <img src={assetSrc(project.src)} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <video src={assetSrc(project.src)} autoPlay muted playsInline loop className="w-full h-full object-cover" />
-                  )}
-
-                  {project.mediaType === 'video' && (
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <div className="w-16 h-16 rounded-full bg-black/40 flex items-center justify-center">
-                        <Play className="text-white w-8 h-8 fill-white" />
-                      </div>
-                    </div>
                   )}
 
                   <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} transition={{ duration: 0.3 }} className="absolute inset-0 bg-black/20 flex items-center justify-center">

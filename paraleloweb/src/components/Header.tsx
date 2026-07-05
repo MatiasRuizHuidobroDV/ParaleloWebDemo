@@ -15,7 +15,7 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <img
-              src="logo-paralelo.svg"
+              src="logo-icon.svg"
               alt="Paralelo"
               className="h-8 w-auto"
             />

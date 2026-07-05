@@ -187,7 +187,7 @@ export default function Footer() {
               className="mb-6"
             >
               <img
-                src="logo-paralelo.svg"
+                src="logo-full.svg"
                 alt="Paralelo"
                 className="h-10 w-auto"
               />
