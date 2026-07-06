@@ -21,6 +21,10 @@ export default function Footer() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (!email) return;
+    const subject = encodeURIComponent('Contacto desde PARALELO');
+    const body = encodeURIComponent(`Hola! Quiero que me contacten a este email: ${email}`);
+    window.location.href = `mailto:info@paralelo.ar?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
     setEmail('');
     setTimeout(() => setIsSubmitted(false), 3000);
@@ -295,7 +299,7 @@ export default function Footer() {
             { icon: Camera, label: 'Instagram', color: PARALELO_COLORS.pink },
             { icon: Briefcase, label: 'LinkedIn', color: PARALELO_COLORS.blue },
             { icon: MessageCircle, label: 'Twitter', color: PARALELO_COLORS.cyan },
-            { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold },
+            { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'mailto:info@paralelo.ar' },
           ].map((social, idx) => {
             const Icon = social.icon;
             return (
@@ -316,7 +320,7 @@ export default function Footer() {
                   boxShadow: `0 10px 30px ${social.color}40`
                 }}
                 whileTap={{ scale: 0.9 }}
-                href="#"
+                href={social.href || '#'}
                 className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/40 transition-all duration-300 shadow-xl"
                 aria-label={social.label}
               >
