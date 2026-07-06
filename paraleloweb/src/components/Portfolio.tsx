@@ -1,10 +1,41 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+
+function MediaSkeleton({ src, type }: { src: string; type: 'image' | 'video' }) {
+  const [loaded, setLoaded] = useState(false);
+  const handleLoad = useCallback(() => setLoaded(true), []);
+
+  return (
+    <div className="w-full h-full relative">
+      {!loaded && (
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 animate-pulse rounded-2xl" />
+      )}
+      {type === 'image' ? (
+        <img
+          src={src}
+          alt=""
+          className={`w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          onLoad={handleLoad}
+        />
+      ) : (
+        <video
+          src={src}
+          autoPlay
+          muted
+          playsInline
+          loop
+          className={`w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          onLoadedData={handleLoad}
+        />
+      )}
+    </div>
+  );
+}
 
 const portfolioBgDots = PORTFOLIO_PROJECTS.map((project) => ({
   left: Math.random() * 100,
@@ -166,11 +197,7 @@ export default function Portfolio() {
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
                 <div className="w-full h-64 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                  {project.mediaType === 'image' ? (
-                    <img src={assetSrc(project.src)} alt="" className="w-full h-full object-cover" />
-                  ) : (
-                    <video src={assetSrc(project.src)} autoPlay muted playsInline loop className="w-full h-full object-cover" />
-                  )}
+                  <MediaSkeleton src={assetSrc(project.src)} type={project.mediaType} />
 
                   <motion.div
                     initial={{ opacity: 0 }}

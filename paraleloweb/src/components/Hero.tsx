@@ -199,27 +199,28 @@ export default function Hero() {
           </motion.a>
         </motion.div>
 
-        {/* Scroll Indicator */}
-        {!prefersReducedMotion && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="absolute bottom-4 left-1/2 transform -translate-x-1/2"
-          >
-            <div className="w-12 h-16 border-2 border-white/40 rounded-full flex flex-col justify-center items-center gap-2 p-1 animate-[hero-scroll-pulse_3s_ease-in-out_infinite]">
-              <div
-                className="w-2 h-4 rounded-full animate-[hero-scroll-dot_1.5s_ease-in-out_infinite]"
-                style={{ backgroundColor: PARALELO_COLORS.cyan }}
-              />
-              <div
-                className="w-2 h-4 rounded-full animate-[hero-scroll-dot-delayed_1.5s_ease-in-out_infinite]"
-                style={{ backgroundColor: PARALELO_COLORS.pink }}
-              />
-            </div>
-          </motion.div>
-        )}
       </motion.div>
+
+      {/* Scroll Indicator */}
+      {!prefersReducedMotion && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        >
+          <div className="w-12 h-16 border-2 border-white/40 rounded-full flex flex-col justify-center items-center gap-2 p-1 animate-[hero-scroll-pulse_3s_ease-in-out_infinite]">
+            <div
+              className="w-2 h-4 rounded-full animate-[hero-scroll-dot_1.5s_ease-in-out_infinite]"
+              style={{ backgroundColor: PARALELO_COLORS.cyan }}
+            />
+            <div
+              className="w-2 h-4 rounded-full animate-[hero-scroll-dot-delayed_1.5s_ease-in-out_infinite]"
+              style={{ backgroundColor: PARALELO_COLORS.pink }}
+            />
+          </div>
+        </motion.div>
+      )}
 
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 pointer-events-none" />
     </section>
