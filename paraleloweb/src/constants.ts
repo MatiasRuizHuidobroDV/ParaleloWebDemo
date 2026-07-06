@@ -91,7 +91,7 @@ export const PORTFOLIO_PROJECTS = [
   { id: 27, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-4.mp4', color: PARALELO_COLORS.green },
   { id: 28, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', color: PARALELO_COLORS.gold },
   { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/WandersailCycles.mp4', color: PARALELO_COLORS.blue },
-];
+] as const;
 
 export const TESTIMONIALS = [
   {
