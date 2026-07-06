@@ -1,6 +1,6 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/08ysxtu5o0nkr.js"
+    "static/chunks/0vfgfco2dm~zm.js"
   ],
   "/_error": [
     "static/chunks/0tdkyzaxkrc3n.js"
@@ -13,7 +13,6 @@ self.__BUILD_MANIFEST = {
   "sortedPages": [
     "/",
     "/_app",
-    "/_error",
-    "/api/hello"
+    "/_error"
   ]
 };self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB()
