@@ -135,7 +135,7 @@ export default function Hero() {
         >
           <div className="px-8 py-3 rounded-full border border-white/20 bg-white/95 shadow-2xl shadow-slate-900/15">
             <motion.img
-              src="logo-paralelo.svg"
+              src="logo-full.svg"
               alt="PARALELO"
               animate={{ scale: [1, 1.03, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
