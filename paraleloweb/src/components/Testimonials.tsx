@@ -1,42 +1,55 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { motion, AnimatePresence, PanInfo } from 'framer-motion';
+import { useState, useEffect, useCallback } from 'react';
 import { TESTIMONIALS } from '../constants';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 5000);
-    return () => clearInterval(interval);
+  const goNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
   }, []);
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  };
-
-  const prevTestimonial = () => {
+  const goPrev = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  }, []);
+
+  const goTo = useCallback((idx: number) => {
+    setCurrentIndex(idx);
+  }, []);
+
+  // Auto-rotate testimonials with pause on hover
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(goNext, 5000);
+    return () => clearInterval(interval);
+  }, [isPaused, goNext]);
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x < -50) goNext();
+    if (info.offset.x > 50) goPrev();
   };
 
   return (
-    <section className="py-32 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
-      {/* Background Elements */}
+    <section
+      className="py-32 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
+      {/* Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="absolute top-10 left-10 w-20 h-20 border-2 border-blue-300 rounded-full"
+        <div
+          className={`absolute top-10 left-10 w-20 h-20 border-2 border-blue-300 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-rotate-cw_60s_linear_infinite]' : ''}`}
         />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-10 right-10 w-16 h-16 border-2 border-purple-300 rounded-full"
+        <div
+          className={`absolute bottom-10 right-10 w-16 h-16 border-2 border-purple-300 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-rotate-ccw_45s_linear_infinite]' : ''}`}
         />
       </div>
 
@@ -93,34 +106,20 @@ export default function Testimonials() {
               transition={{
                 duration: 0.6,
                 type: "spring",
-                stiffness: 100
+                stiffness: prefersReducedMotion ? 300 : 100,
               }}
+              drag={prefersReducedMotion ? false : "x"}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={handleDragEnd}
               className="bg-white rounded-3xl shadow-2xl p-12 md:p-16 text-center relative overflow-hidden"
             >
-              {/* Background decorative elements */}
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.1, 0.2, 0.1]
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  delay: 1
-                }}
-                className="absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full"
+              {/* Background decorative elements - CSS animated */}
+              <div
+                className={`absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-pulse-1_4s_ease-in-out_infinite]' : 'opacity-10'}`}
               />
-              <motion.div
-                animate={{
-                  scale: [1, 0.8, 1],
-                  opacity: [0.1, 0.15, 0.1]
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  delay: 2
-                }}
-                className="absolute bottom-8 left-8 w-12 h-12 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full"
+              <div
+                className={`absolute bottom-8 left-8 w-12 h-12 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-pulse-2_3s_ease-in-out_infinite]' : 'opacity-10'}`}
               />
 
               {/* Quote marks */}
@@ -130,7 +129,7 @@ export default function Testimonials() {
                 transition={{ duration: 0.8, delay: 0.3, type: "spring" }}
                 className="text-6xl text-gray-200 mb-6"
               >
-                "
+                &quot;
               </motion.div>
 
               {/* Stars */}
@@ -151,16 +150,9 @@ export default function Testimonials() {
                       type: "spring",
                       stiffness: 300
                     }}
-                    whileHover={{
-                      scale: 1.2,
-                      rotate: 10,
-                      color: "#fbbf24"
-                    }}
+                    whileHover={{ scale: 1.2, rotate: 10, color: "#fbbf24" }}
                   >
-                    <Star
-                      size={24}
-                      className="fill-yellow-400 text-yellow-400"
-                    />
+                    <Star size={24} className="fill-yellow-400 text-yellow-400" />
                   </motion.div>
                 ))}
               </motion.div>
@@ -172,7 +164,7 @@ export default function Testimonials() {
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 italic"
               >
-                "{TESTIMONIALS[currentIndex].text}"
+                &ldquo;{TESTIMONIALS[currentIndex].text}&rdquo;
               </motion.p>
 
               {/* Author */}
@@ -206,27 +198,21 @@ export default function Testimonials() {
 
           {/* Navigation Buttons */}
           <motion.button
-            whileHover={{
-              scale: 1.1,
-              backgroundColor: 'rgba(255,255,255,0.9)',
-              boxShadow: '0 10px 20px rgba(0,0,0,0.1)'
-            }}
+            whileHover={{ scale: 1.1, backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
             whileTap={{ scale: 0.95 }}
-            onClick={prevTestimonial}
+            onClick={goPrev}
             className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
+            aria-label="Anterior testimonio"
           >
             <ChevronLeft size={20} className="text-gray-700" />
           </motion.button>
 
           <motion.button
-            whileHover={{
-              scale: 1.1,
-              backgroundColor: 'rgba(255,255,255,0.9)',
-              boxShadow: '0 10px 20px rgba(0,0,0,0.1)'
-            }}
+            whileHover={{ scale: 1.1, backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
             whileTap={{ scale: 0.95 }}
-            onClick={nextTestimonial}
+            onClick={goNext}
             className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
+            aria-label="Siguiente testimonio"
           >
             <ChevronRight size={20} className="text-gray-700" />
           </motion.button>
@@ -245,12 +231,13 @@ export default function Testimonials() {
               key={idx}
               whileHover={{ scale: 1.2 }}
               whileTap={{ scale: 0.9 }}
-              onClick={() => setCurrentIndex(idx)}
+              onClick={() => goTo(idx)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
                 idx === currentIndex
                   ? 'bg-gradient-to-r from-blue-500 to-purple-500 scale-125'
                   : 'bg-gray-300 hover:bg-gray-400'
               }`}
+              aria-label={`Ir al testimonio ${idx + 1}`}
             />
           ))}
         </motion.div>

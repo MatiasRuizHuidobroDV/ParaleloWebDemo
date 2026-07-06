@@ -1,19 +1,27 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { PARALELO_COLORS } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const heroParticles = [...Array(20)].map((_, i) => ({
+  x: Math.random() * 120 - 60,
+  y: Math.random() * 120 - 60,
+  duration: Math.random() * 8 + 4,
+  delay: Math.random() * 5,
+  size: Math.random() * 3 + 1,
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  color: Object.values(PARALELO_COLORS)[i % 6],
+}));
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 300], [0, -50]);
-  const y2 = useTransform(scrollY, [0, 300], [0, -100]);
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
@@ -23,95 +31,73 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-slate-950/85" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.14),transparent_25%),radial-gradient(circle_at_bottom_right,_rgba(236,72,153,0.16),transparent_30%)] pointer-events-none" />
-        {/* Large floating orbs */}
-        <motion.div
-          animate={{
-            x: [0, 30, 0],
-            y: [0, -20, 0],
-            scale: [1, 1.1, 1]
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-20 left-10 w-96 h-96 rounded-full opacity-25 blur-3xl"
+
+        {/* CSS-animated floating orbs instead of Framer Motion */}
+        <div
+          className={`absolute top-20 left-10 w-96 h-96 rounded-full opacity-25 blur-3xl ${!prefersReducedMotion ? 'animate-[hero-float-orb_8s_ease-in-out_infinite]' : ''}`}
           style={{ backgroundColor: PARALELO_COLORS.cyan }}
         />
-        <motion.div
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 30, 0],
-            scale: [1, 0.9, 1]
-          }}
-          transition={{ duration: 10, repeat: Infinity, delay: 1 }}
-          className="absolute bottom-20 right-10 w-[500px] h-[500px] rounded-full opacity-6 blur-xl"
+        <div
+          className={`absolute bottom-20 right-10 w-[500px] h-[500px] rounded-full opacity-6 blur-xl ${!prefersReducedMotion ? 'animate-[hero-float-orb-alt_10s_ease-in-out_infinite]' : ''}`}
           style={{ backgroundColor: PARALELO_COLORS.pink }}
         />
-        <motion.div
-          animate={{
-            rotate: [0, 360],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{ duration: 20, repeat: Infinity }}
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full opacity-10"
-          style={{ backgroundColor: PARALELO_COLORS.gold }}
-        />
 
-        {/* Floating geometric shapes */}
-        <motion.div
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-            rotate: [0, 180, 360]
-          }}
-          transition={{ duration: 15, repeat: Infinity }}
-          className="absolute top-32 right-32 w-16 h-16 border-4 opacity-20"
-          style={{
-            borderColor: PARALELO_COLORS.blue,
-            transform: 'rotate(45deg)'
-          }}
-        />
-        <motion.div
-          animate={{
-            x: [0, -80, 0],
-            y: [0, 60, 0],
-            rotate: [0, -180, -360],
-            scale: [1, 0.8, 1]
-          }}
-          transition={{ duration: 12, repeat: Infinity, delay: 2 }}
-          className="absolute bottom-32 left-32 w-12 h-12 rounded-full opacity-15"
-          style={{ backgroundColor: PARALELO_COLORS.red }}
-        />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div
+            className={`w-32 h-32 rounded-full opacity-10 ${!prefersReducedMotion ? 'animate-[hero-rotate-scale_20s_ease-in-out_infinite]' : ''}`}
+            style={{ backgroundColor: PARALELO_COLORS.gold }}
+          />
+        </div>
 
-        <motion.div
-          animate={{
-            x: [0, -25, 0],
-            y: [0, -15, 0],
-            rotate: [0, 360]
-          }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-          className="absolute top-10 right-1/3 w-20 h-20 border-4 border-dashed opacity-15 rounded-full"
+        {/* Geometric shapes - static when reduced motion */}
+        {prefersReducedMotion ? (
+          <>
+            <div className="absolute top-32 right-32 w-16 h-16 border-4 opacity-20 rotate-45" style={{ borderColor: PARALELO_COLORS.blue }} />
+            <div className="absolute bottom-32 left-32 w-12 h-12 rounded-full opacity-15" style={{ backgroundColor: PARALELO_COLORS.red }} />
+          </>
+        ) : (
+          <>
+            <motion.div
+              animate={{ x: [0, 100, 0], y: [0, -50, 0], rotate: [0, 180, 360] }}
+              transition={{ duration: 15, repeat: Infinity }}
+              className="absolute top-32 right-32 w-16 h-16 border-4 opacity-20"
+              style={{ borderColor: PARALELO_COLORS.blue, transform: 'rotate(45deg)' }}
+            />
+            <motion.div
+              animate={{ x: [0, -80, 0], y: [0, 60, 0], rotate: [0, -180, -360], scale: [1, 0.8, 1] }}
+              transition={{ duration: 12, repeat: Infinity, delay: 2 }}
+              className="absolute bottom-32 left-32 w-12 h-12 rounded-full opacity-15"
+              style={{ backgroundColor: PARALELO_COLORS.red }}
+            />
+          </>
+        )}
+
+        <div
+          className={`absolute top-10 right-1/3 w-20 h-20 border-4 border-dashed opacity-15 rounded-full ${!prefersReducedMotion ? 'animate-[hero-rotate-dashed_18s_linear_infinite]' : ''}`}
           style={{ borderColor: PARALELO_COLORS.gold }}
         />
 
         {/* Particle effects */}
-        {[...Array(20)].map((_, i) => (
+        {!prefersReducedMotion && heroParticles.map((p, i) => (
           <motion.div
             key={i}
             animate={{
-              x: [0, Math.random() * 120 - 60, 0],
-              y: [0, Math.random() * 120 - 60, 0],
+              x: [0, p.x, 0],
+              y: [0, p.y, 0],
               opacity: [0, 1, 0]
             }}
             transition={{
-              duration: Math.random() * 8 + 4,
+              duration: p.duration,
               repeat: Infinity,
-              delay: Math.random() * 5
+              delay: p.delay
             }}
             className="absolute rounded-full"
             style={{
-              width: `${Math.random() * 3 + 1}px`,
-              height: `${Math.random() * 3 + 1}px`,
-              backgroundColor: Object.values(PARALELO_COLORS)[i % 6],
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              backgroundColor: p.color,
+              left: `${p.left}%`,
+              top: `${p.top}%`,
               opacity: 0.25
             }}
           />
@@ -126,20 +112,14 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{
-            duration: 0.8,
-            type: "spring",
-            stiffness: 100
-          }}
+          transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           className="inline-block mb-8"
         >
           <div className="px-8 py-3 rounded-full border border-white/20 bg-white/95 shadow-2xl shadow-slate-900/15">
-            <motion.img
+            <img
               src="logo-full.svg"
               alt="PARALELO"
-              animate={{ scale: [1, 1.03, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="h-7 w-auto"
+              className={`h-7 w-auto ${!prefersReducedMotion ? 'animate-[hero-scroll-pulse_2s_ease-in-out_infinite]' : ''}`}
             />
           </div>
         </motion.div>
@@ -152,19 +132,12 @@ export default function Hero() {
           className="text-6xl md:text-8xl font-bold tracking-tight font-display mb-6 text-white"
         >
           Diseño que vive en{' '}
-          <motion.span
-            animate={{
-              backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-              scale: [1, 1.03, 1]
-            }}
-            transition={{ duration: 5, repeat: Infinity }}
-            className="inline-block bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-sky-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,0,0,0.5)]"
-            style={{
-              backgroundSize: '200% 200%'
-            }}
+          <span
+            className={`inline-block bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-sky-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,0,0,0.5)] ${!prefersReducedMotion ? 'animate-[hero-gradient-shift_5s_ease-in-out_infinite]' : ''}`}
+            style={{ backgroundSize: '200% 200%' }}
           >
             mundos paralelos
-          </motion.span>
+          </span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -184,19 +157,12 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.7 }}
           className="flex justify-center gap-2 mb-12"
         >
-          <motion.span
-            animate={{ x: [0, 5, 0], opacity: [0.8, 1, 0.8] }}
-            transition={{ duration: 3, repeat: Infinity }}
-            className="text-sm uppercase tracking-[0.35em] text-cyan-200/90 font-alt"
-          >
+          <span className={`text-sm uppercase tracking-[0.35em] text-cyan-200/90 font-alt ${!prefersReducedMotion ? 'animate-[hero-tagline-x_3s_ease-in-out_infinite]' : ''}`}>
             Creatividad con movimiento
-          </motion.span>
-          <motion.span
-            animate={{ rotate: [0, 12, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="text-sm uppercase tracking-[0.35em] text-fuchsia-200/90 font-alt"
-          >
-            Estrategia digital</motion.span>
+          </span>
+          <span className={`text-sm uppercase tracking-[0.35em] text-fuchsia-200/90 font-alt ${!prefersReducedMotion ? 'animate-[hero-tagline-rotate_4s_ease-in-out_infinite]' : ''}`}>
+            Estrategia digital
+          </span>
         </motion.div>
 
         {/* CTA Buttons */}
@@ -208,15 +174,10 @@ export default function Hero() {
         >
           <motion.a
             href="#portfolio"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)'
-            }}
+            whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)' }}
             whileTap={{ scale: 0.95 }}
             className="px-10 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-            style={{
-              background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})`,
-            }}
+            style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})` }}
           >
             <motion.span
               whileHover={{ x: 5 }}
@@ -227,11 +188,7 @@ export default function Hero() {
           </motion.a>
           <motion.a
             href="#contacto"
-            whileHover={{
-              scale: 1.05,
-              backgroundColor: 'rgba(255,255,255,0.1)',
-              borderColor: 'rgba(255,255,255,0.5)'
-            }}
+            whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(255,255,255,0.5)' }}
             whileTap={{ scale: 0.95 }}
             className="px-10 py-4 rounded-2xl font-bold text-lg border-2 border-white/30 text-white backdrop-blur-sm transition-all duration-300 shadow-2xl"
           >
@@ -245,34 +202,27 @@ export default function Hero() {
         </motion.div>
 
         {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
+        {!prefersReducedMotion && (
           <motion.div
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-12 h-16 border-2 border-white/40 rounded-full flex flex-col justify-center items-center gap-2 p-1"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1 }}
+            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
           >
-            <motion.div
-              animate={{ y: [0, -6, 0], opacity: [1, 0.6, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-2 h-4 rounded-full"
-              style={{ backgroundColor: PARALELO_COLORS.cyan }}
-            />
-            <motion.div
-              animate={{ y: [0, 6, 0], opacity: [1, 0.6, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              className="w-2 h-4 rounded-full"
-              style={{ backgroundColor: PARALELO_COLORS.pink }}
-            />
+            <div className="w-12 h-16 border-2 border-white/40 rounded-full flex flex-col justify-center items-center gap-2 p-1 animate-[hero-scroll-pulse_3s_ease-in-out_infinite]">
+              <div
+                className="w-2 h-4 rounded-full animate-[hero-scroll-dot_1.5s_ease-in-out_infinite]"
+                style={{ backgroundColor: PARALELO_COLORS.cyan }}
+              />
+              <div
+                className="w-2 h-4 rounded-full animate-[hero-scroll-dot-delayed_1.5s_ease-in-out_infinite]"
+                style={{ backgroundColor: PARALELO_COLORS.pink }}
+              />
+            </div>
           </motion.div>
-        </motion.div>
+        )}
       </motion.div>
 
-      {/* Gradient overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 pointer-events-none" />
     </section>
   );

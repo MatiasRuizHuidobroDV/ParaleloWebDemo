@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { SERVICES } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   Palette,
   Code,
@@ -21,48 +22,48 @@ const iconMap: { [key: string]: React.ComponentType<{ size: number; className?: 
   Layers,
 };
 
+const servicesBgParticles = SERVICES.map((service) => ({
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  delay: Math.random() * 5,
+  color: service.color,
+}));
+
 export default function Services() {
   const ref = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="servicios" ref={ref} className="py-32 px-4 relative overflow-hidden">
-      {/* Background Elements */}
+      {/* Background Elements - CSS animated particles */}
       <div className="absolute inset-0 opacity-3">
-        {SERVICES.map((service, idx) => (
-          <motion.div
+        {servicesBgParticles.map((p, idx) => (
+          <div
             key={idx}
-            animate={{
-              x: [0, Math.random() * 100 - 50, 0],
-              y: [0, Math.random() * 100 - 50, 0],
-              rotate: [0, 360, 0]
-            }}
-            transition={{
-              duration: Math.random() * 20 + 10,
-              repeat: Infinity,
-              delay: Math.random() * 5
-            }}
-            className="absolute w-2 h-2 rounded-full opacity-20"
+            className={`absolute w-2 h-2 rounded-full opacity-20 ${!prefersReducedMotion ? (idx % 2 === 0 ? 'animate-[services-particle_15s_ease-in-out_infinite]' : 'animate-[services-particle-alt_18s_ease-in-out_infinite]') : ''}`}
             style={{
-              backgroundColor: service.color,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              backgroundColor: p.color,
+              left: `${p.left}%`,
+              top: `${p.top}%`,
+              animationDelay: `${p.delay}s`,
             }}
           />
         ))}
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
+        {/* Section header - clip-path reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9, clipPath: 'inset(0 0 100% 0)' }}
+          whileInView={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0 0)' }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
           className="text-center mb-20"
         >
           <motion.div
             initial={{ scale: 0, rotate: -180 }}
             whileInView={{ scale: 1, rotate: 0 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 250, damping: 15 }}
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
@@ -105,7 +106,8 @@ export default function Services() {
                   duration: 0.8,
                   delay: idx * 0.15,
                   type: "spring",
-                  stiffness: 100
+                  stiffness: idx === 0 ? 150 : idx === 1 ? 100 : 80,
+                  damping: idx === 0 ? 12 : 15,
                 }}
                 viewport={{ once: true }}
                 whileHover={{
@@ -119,32 +121,17 @@ export default function Services() {
                 {/* Background gradient on hover */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 rounded-3xl"
-                  style={{
-                    background: `linear-gradient(135deg, ${service.color}, transparent)`
-                  }}
+                  style={{ background: `linear-gradient(135deg, ${service.color}, transparent)` }}
                 />
 
-                {/* Floating particles */}
-                <motion.div
-                  animate={{
-                    x: [0, 20, 0],
-                    y: [0, -10, 0],
-                    opacity: [0.3, 0.7, 0.3]
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    delay: idx * 0.5
-                  }}
-                  className="absolute top-4 right-4 w-2 h-2 rounded-full"
-                  style={{ backgroundColor: service.color }}
+                {/* Floating particles per card - CSS animated */}
+                <div
+                  className={`absolute top-4 right-4 w-2 h-2 rounded-full ${!prefersReducedMotion ? 'animate-[services-dot_3s_ease-in-out_infinite]' : 'opacity-30'}`}
+                  style={{ backgroundColor: service.color, animationDelay: `${idx * 0.5}s` }}
                 />
 
                 <motion.div
-                  whileHover={{
-                    scale: 1.2,
-                    rotate: 10
-                  }}
+                  whileHover={{ scale: 1.2, rotate: 10 }}
                   transition={{ type: "spring", stiffness: 400 }}
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300"
                   style={{ backgroundColor: service.color }}
@@ -170,7 +157,7 @@ export default function Services() {
                 <motion.div
                   initial={{ width: 0 }}
                   whileInView={{ width: "100%" }}
-                  transition={{ duration: 1.5, delay: idx * 0.2 + 0.5 }}
+                  transition={{ duration: 1.5, delay: idx * 0.2 + 0.5, ease: [0.16, 1, 0.3, 1] }}
                   viewport={{ once: true }}
                   className="h-1 rounded-full"
                   style={{ backgroundColor: service.color }}
@@ -199,15 +186,10 @@ export default function Services() {
         >
           <motion.a
             href="#portfolio"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)'
-            }}
+            whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)' }}
             whileTap={{ scale: 0.95 }}
             className="inline-block px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-            style={{
-              background: `linear-gradient(135deg, ${SERVICES[4].color}, ${SERVICES[0].color})`,
-            }}
+            style={{ background: `linear-gradient(135deg, ${SERVICES[4].color}, ${SERVICES[0].color})` }}
           >
             <motion.span
               whileHover={{ x: 5 }}

@@ -1,13 +1,23 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Camera, Briefcase, MessageCircle } from 'lucide-react';
 import { PARALELO_COLORS } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const footerParticles = [...Array(15)].map(() => ({
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  delay: Math.random() * 5,
+  dx: Math.random() * 200 - 100,
+  dy: Math.random() * 200 - 100,
+}));
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -18,47 +28,31 @@ export default function Footer() {
 
   return (
     <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
-      {/* Animated Background Elements */}
+      {/* Animated Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-10">
-        <motion.div
-          animate={{
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-            rotate: [0, 180, 360]
-          }}
-          transition={{ duration: 20, repeat: Infinity }}
-          className="absolute top-20 left-20 w-32 h-32 border-2 border-white/20 rounded-full"
+        <div
+          className={`absolute top-20 left-20 w-32 h-32 border-2 border-white/20 rounded-full ${!prefersReducedMotion ? 'animate-[footer-float-ring_20s_ease-in-out_infinite]' : ''}`}
         />
-        <motion.div
-          animate={{
-            x: [0, -80, 0],
-            y: [0, 60, 0],
-            rotate: [0, -180, -360]
-          }}
-          transition={{ duration: 25, repeat: Infinity, delay: 2 }}
-          className="absolute bottom-20 right-20 w-24 h-24 border-2 border-white/20 rounded-full"
+        <div
+          className={`absolute bottom-20 right-20 w-24 h-24 border-2 border-white/20 rounded-full ${!prefersReducedMotion ? 'animate-[footer-float-ring-alt_25s_ease-in-out_infinite]' : ''}`}
         />
-        {/* Floating particles */}
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              x: [0, Math.random() * 200 - 100, 0],
-              y: [0, Math.random() * 200 - 100, 0],
-              opacity: [0, 0.5, 0]
-            }}
-            transition={{
-              duration: Math.random() * 10 + 5,
-              repeat: Infinity,
-              delay: Math.random() * 5
-            }}
-            className="absolute w-1 h-1 bg-white/30 rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-          />
-        ))}
+        {/* Floating particles - CSS animated */}
+        {!prefersReducedMotion && footerParticles.map((p, i) => {
+          const style: React.CSSProperties & Record<string, string> = {
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+            animationDelay: `${p.delay}s`,
+            '--dx': `${p.dx}px`,
+            '--dy': `${p.dy}px`,
+          };
+          return (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-white/30 rounded-full animate-[footer-particle_8s_ease-in-out_infinite]"
+              style={style}
+            />
+          );
+        })}
       </div>
 
       {/* CTA Section */}
@@ -101,13 +95,11 @@ export default function Footer() {
               className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
             >
               Contacta con nuestro equipo y hagamos realidad tu próximo proyecto.
-              <motion.span
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="inline-block ml-2"
+              <span
+                className={`inline-block ml-2 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
               >
                 ✨
-              </motion.span>
+              </span>
             </motion.p>
 
             {/* Contact Form */}
@@ -129,16 +121,11 @@ export default function Footer() {
                 className="flex-1 px-6 py-4 rounded-2xl text-gray-900 focus:outline-none focus:ring-2 bg-white/90 backdrop-blur-sm border border-white/20 placeholder-gray-500 text-lg"
               />
               <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: '0 10px 30px rgba(71, 115, 252, 0.3)'
-                }}
+                whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(71, 115, 252, 0.3)' }}
                 whileTap={{ scale: 0.95 }}
                 type="submit"
                 className="px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-                style={{
-                  background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})`,
-                }}
+                style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})` }}
               >
                 <motion.span
                   whileHover={{ x: 3 }}
@@ -149,22 +136,21 @@ export default function Footer() {
               </motion.button>
             </motion.form>
 
-            {isSubmitted && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                className="bg-green-500/20 border border-green-400/50 rounded-2xl p-6 backdrop-blur-sm"
-              >
-                <motion.p
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 0.5 }}
-                  className="text-green-300 font-semibold text-lg"
+            <AnimatePresence>
+              {isSubmitted && (
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                  className="bg-green-500/20 border border-green-400/50 rounded-2xl p-6 backdrop-blur-sm"
                 >
-                  ¡Gracias! Nos pondremos en contacto pronto. ✨
-                </motion.p>
-              </motion.div>
-            )}
+                  <p className={`text-green-300 font-semibold text-lg ${!prefersReducedMotion ? 'animate-[footer-pulse_0.5s_ease-in-out_infinite]' : ''}`}>
+                    ¡Gracias! Nos pondremos en contacto pronto. ✨
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
@@ -191,13 +177,11 @@ export default function Footer() {
             </motion.div>
             <p className="text-gray-400 leading-relaxed">
               Diseño multimedia que vive en mundos paralelos.
-              <motion.span
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="inline-block ml-1"
+              <span
+                className={`inline-block ml-1 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
               >
                 🌌
-              </motion.span>
+              </span>
             </p>
           </motion.div>
 
@@ -212,12 +196,7 @@ export default function Footer() {
               Servicios
             </h4>
             <ul className="space-y-4 text-gray-400">
-              {[
-                'Diseño Gráfico',
-                'Diseño Web',
-                'Audiovisual',
-                'Branding'
-              ].map((service, idx) => (
+              {['Diseño Gráfico', 'Diseño Web', 'Audiovisual', 'Branding'].map((service, idx) => (
                 <motion.li
                   key={service}
                   initial={{ opacity: 0, x: -20 }}
@@ -248,12 +227,7 @@ export default function Footer() {
               Empresa
             </h4>
             <ul className="space-y-4 text-gray-400">
-              {[
-                'Sobre Nosotros',
-                'Portfolio',
-                'Blog',
-                'Carreras'
-              ].map((item, idx) => (
+              {['Sobre Nosotros', 'Portfolio', 'Blog', 'Carreras'].map((item, idx) => (
                 <motion.li
                   key={item}
                   initial={{ opacity: 0, x: -20 }}
@@ -289,18 +263,14 @@ export default function Footer() {
                 className="flex items-center gap-4 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
               >
                 <Mail size={20} className="text-blue-400" />
-                <a href="mailto:info@paralelo.ar" className="hover:text-white transition-colors">
-                  info@paralelo.ar
-                </a>
+                <a href="mailto:info@paralelo.ar" className="hover:text-white transition-colors">info@paralelo.ar</a>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 className="flex items-center gap-4 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
               >
                 <Phone size={20} className="text-green-400" />
-                <a href="tel:+5491112345678" className="hover:text-white transition-colors">
-                  +54 9 11 1234 5678
-                </a>
+                <a href="tel:+5491112345678" className="hover:text-white transition-colors">+54 9 11 1234 5678</a>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.02 }}
@@ -369,13 +339,11 @@ export default function Footer() {
             className="hover:text-gray-400 transition-colors"
           >
             © {new Date().getFullYear()} PARALELO. Todos los derechos reservados.
-            <motion.span
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="inline-block ml-2"
+            <span
+              className={`inline-block ml-2 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
             >
               ✨
-            </motion.span>
+            </span>
           </motion.p>
         </motion.div>
       </div>

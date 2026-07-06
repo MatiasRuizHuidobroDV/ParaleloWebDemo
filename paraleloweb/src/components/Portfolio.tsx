@@ -1,14 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+const portfolioBgDots = PORTFOLIO_PROJECTS.map((project) => ({
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  delay: Math.random() * 2,
+  color: project.color,
+}));
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
   const [visibleCount, setVisibleCount] = useState(6);
   const [selected, setSelected] = useState<number | null>(null);
+  const [cardRects, setCardRects] = useState<Map<number, DOMRect>>(new Map());
+  const gridRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const router = useRouter();
   const basePath = router.basePath || '';
@@ -29,37 +40,83 @@ export default function Portfolio() {
 
   const selectedProject = selected !== null ? PORTFOLIO_PROJECTS.find((p) => p.id === selected) ?? null : null;
 
+  const handleCardClick = (id: number, e: React.MouseEvent) => {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    setCardRects(new Map(cardRects.set(id, rect)));
+    setSelected(id);
+  };
+
+  const cardOrigin = selected !== null && cardRects.has(selected)
+    ? {
+        x: cardRects.get(selected)!.left + cardRects.get(selected)!.width / 2,
+        y: cardRects.get(selected)!.top + cardRects.get(selected)!.height / 2,
+      }
+    : null;
+
   return (
     <section id="portfolio" className="py-32 px-4 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
       <div className="absolute inset-0 opacity-5">
-        {PORTFOLIO_PROJECTS.map((project, idx) => (
-          <motion.div
+        {portfolioBgDots.map((dot, idx) => (
+          <div
             key={idx}
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: Math.random() * 5 + 3, repeat: Infinity, delay: Math.random() * 2 }}
-            className="absolute w-4 h-4 rounded-full"
-            style={{ backgroundColor: project.color, left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
+            className={`absolute w-4 h-4 rounded-full ${!prefersReducedMotion ? 'animate-[portfolio-dot_4s_ease-in-out_infinite]' : 'opacity-30'}`}
+            style={{
+              backgroundColor: dot.color,
+              left: `${dot.left}%`,
+              top: `${dot.top}%`,
+              animationDelay: `${dot.delay}s`,
+            }}
           />
         ))}
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }} className="text-center mb-20">
-          <motion.div initial={{ scale: 0, rotate: 180 }} whileInView={{ scale: 1, rotate: 0 }} transition={{ duration: 0.8, type: "spring", stiffness: 200 }} viewport={{ once: true }} className="inline-block mb-6">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <motion.div
+            initial={{ scale: 0, rotate: 180 }}
+            whileInView={{ scale: 1, rotate: 0 }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
+            viewport={{ once: true }}
+            className="inline-block mb-6"
+          >
             <div className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-gray-200">
               <span className="text-2xl">🚀</span>
               <span className="ml-2 font-semibold text-gray-700">Nuestro Portfolio</span>
             </div>
           </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} viewport={{ once: true }} className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-purple-800 to-gray-900 bg-clip-text text-transparent">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-purple-800 to-gray-900 bg-clip-text text-transparent"
+          >
             Mundos que Creamos
           </motion.h2>
-          <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} viewport={{ once: true }} className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="text-xl text-gray-600 max-w-3xl mx-auto"
+          >
             Explora nuestros últimos proyectos y casos de éxito que demuestran cómo conectamos diferentes disciplinas creativas.
           </motion.p>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.6 }} viewport={{ once: true }} className="flex flex-wrap gap-4 justify-center mb-16">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          viewport={{ once: true }}
+          className="flex flex-wrap gap-4 justify-center mb-16"
+        >
           {categories.map((cat, idx) => (
             <motion.button
               key={cat}
@@ -70,14 +127,18 @@ export default function Portfolio() {
               onClick={() => { setFilter(cat); setVisibleCount(6); }}
               whileHover={{ scale: 1.05, boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
               whileTap={{ scale: 0.95 }}
-              className={`px-8 py-3 rounded-2xl font-bold text-lg transition-all duration-300 ${filter === cat ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-xl' : 'bg-white border-2 border-gray-200 text-gray-700 hover:border-gray-300 shadow-lg hover:shadow-xl'}`}
+              className={`px-8 py-3 rounded-2xl font-bold text-lg transition-all duration-300 ${
+                filter === cat
+                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-xl'
+                  : 'bg-white border-2 border-gray-200 text-gray-700 hover:border-gray-300 shadow-lg hover:shadow-xl'
+              }`}
             >
               {cat}
             </motion.button>
           ))}
         </motion.div>
 
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div ref={gridRef} layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {visible.map((project, idx) => (
               <motion.div
@@ -86,10 +147,21 @@ export default function Portfolio() {
                 initial={{ opacity: 0, scale: 0.8, rotateY: -15 }}
                 animate={{ opacity: 1, scale: 1, rotateY: 0 }}
                 exit={{ opacity: 0, scale: 0.8, rotateY: 15, transition: { duration: 0.3 } }}
-                transition={{ duration: 0.6, delay: idx * 0.1, type: "spring", stiffness: 100 }}
-                whileHover={{ y: -20, scale: 1.03, rotateY: 5, boxShadow: '0 25px 50px rgba(0,0,0,0.2)' }}
+                transition={{
+                  duration: 0.6,
+                  delay: idx * 0.1,
+                  type: "spring",
+                  stiffness: idx === 0 ? 150 : 100,
+                  damping: idx === 0 ? 10 : 14,
+                }}
+                whileHover={{
+                  y: -20,
+                  scale: 1.03,
+                  rotateY: 5,
+                  boxShadow: '0 25px 50px rgba(0,0,0,0.2)'
+                }}
                 className="group relative rounded-3xl overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer"
-                onClick={() => setSelected(project.id)}
+                onClick={(e) => handleCardClick(project.id, e)}
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
@@ -100,31 +172,81 @@ export default function Portfolio() {
                     <video src={assetSrc(project.src)} autoPlay muted playsInline loop className="w-full h-full object-cover" />
                   )}
 
-                  <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} transition={{ duration: 0.3 }} className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                    <motion.span initial={{ scale: 0.8, opacity: 0 }} whileHover={{ scale: 1, opacity: 1 }} transition={{ duration: 0.3 }} className="text-white font-bold text-lg">
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    whileHover={{ opacity: 1 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute inset-0 bg-black/20 flex items-center justify-center"
+                  >
+                    <motion.span
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      whileHover={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-white font-bold text-lg"
+                    >
                       Ver Proyecto →
                     </motion.span>
                   </motion.div>
                 </div>
 
-                <motion.div initial={{ width: 0 }} whileInView={{ width: "100%" }} transition={{ duration: 1, delay: idx * 0.2 + 0.5 }} viewport={{ once: true }} className="absolute bottom-0 left-0 h-1" style={{ backgroundColor: project.color }} />
+                <motion.div
+                  initial={{ width: 0 }}
+                  whileInView={{ width: "100%" }}
+                  transition={{ duration: 1, delay: idx * 0.2 + 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true }}
+                  className="absolute bottom-0 left-0 h-1"
+                  style={{ backgroundColor: project.color }}
+                />
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
 
         {hasMore && (
-          <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1 }} viewport={{ once: true }} className="text-center mt-16">
-            <motion.button whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }} whileTap={{ scale: 0.95 }} onClick={() => setVisibleCount((c) => c + 6)} className="px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-xl bg-gradient-to-r from-gray-800 to-gray-600 hover:from-gray-700 hover:to-gray-500">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1 }}
+            viewport={{ once: true }}
+            className="text-center mt-16"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setVisibleCount((c) => c + 6)}
+              className="px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-xl bg-gradient-to-r from-gray-800 to-gray-600 hover:from-gray-700 hover:to-gray-500"
+            >
               Cargar Más Proyectos
             </motion.button>
           </motion.div>
         )}
 
+        {/* Modal - scales from clicked card position */}
         <AnimatePresence>
           {selectedProject && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setSelected(null)}>
-              <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="bg-white rounded-3xl overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={() => setSelected(null)}
+            >
+              <motion.div
+                initial={
+                  cardOrigin && !prefersReducedMotion
+                    ? { scale: 0.3, opacity: 0, x: cardOrigin.x - window.innerWidth / 2, y: cardOrigin.y - window.innerHeight / 2 }
+                    : { scale: 0.9, opacity: 0 }
+                }
+                animate={{ scale: 1, opacity: 1, x: 0, y: 0 }}
+                exit={
+                  cardOrigin && !prefersReducedMotion
+                    ? { scale: 0.3, opacity: 0, x: cardOrigin.x - window.innerWidth / 2, y: cardOrigin.y - window.innerHeight / 2 }
+                    : { scale: 0.9, opacity: 0 }
+                }
+                transition={{ duration: 0.4, type: "spring", stiffness: 200, damping: 20 }}
+                className="bg-white rounded-3xl overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <div className="flex justify-between items-center p-4 border-b">
                   <span className="text-sm font-bold uppercase tracking-wider" style={{ color: selectedProject.color }}>
                     {selectedProject.category}

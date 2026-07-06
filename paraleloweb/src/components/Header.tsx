@@ -1,67 +1,122 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAVIGATION_ITEMS, PARALELO_COLORS } from '../constants';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  const headerHeight = useTransform(scrollY, [0, 100], [80, 60]);
+  const headerBg = useTransform(
+    scrollY,
+    [0, 50],
+    ['rgba(2, 6, 23, 0.75)', 'rgba(2, 6, 23, 0.95)']
+  );
+  const headerBorder = useTransform(
+    scrollY,
+    [0, 50],
+    ['rgba(51, 65, 85, 0.3)', 'rgba(51, 65, 85, 0.6)']
+  );
+  const logoScale = useTransform(scrollY, [0, 100], [1, 0.85]);
+
+  if (!mounted) return null;
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-slate-950/75 backdrop-blur-xl border-b border-slate-700/30 text-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+    <motion.header
+      style={
+        prefersReducedMotion
+          ? {}
+          : { height: headerHeight, backgroundColor: headerBg, borderColor: headerBorder }
+      }
+      className="fixed top-0 w-full z-50 backdrop-blur-xl border-b text-slate-100"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+        <div className="flex justify-between items-center h-full">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <img
-              src="logo-icon.svg"
-              alt="Paralelo"
-              className="h-8 w-auto"
-            />
-          </Link>
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
+            <Link href="/" className="flex items-center gap-2">
+              <motion.img
+                src="logo-icon.svg"
+                alt="Paralelo"
+                style={prefersReducedMotion ? {} : { scale: logoScale }}
+                className="h-8 w-auto"
+              />
+            </Link>
+          </motion.div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex gap-8">
-            {NAVIGATION_ITEMS.map((item) => (
-              <a
+            {NAVIGATION_ITEMS.map((item, idx) => (
+              <motion.a
                 key={item.label}
                 href={item.href}
-                className="text-slate-200 hover:text-white font-medium transition"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 + 0.2 }}
+                className="text-slate-200 hover:text-white font-medium transition-colors duration-300 relative group"
               >
                 {item.label}
-              </a>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full" />
+              </motion.a>
             ))}
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
+          <motion.div
+            className="hidden md:block"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.5 }}
+          >
             <a
               href="#contacto"
-              className="px-6 py-2 rounded-lg font-medium text-white transition shadow-lg"
+              className="px-6 py-2 rounded-lg font-medium text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 inline-block"
               style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.cyan}, ${PARALELO_COLORS.blue})` }}
             >
               Contacto
             </a>
-          </div>
+          </motion.div>
 
           {/* Mobile Menu Button */}
-          <button
+          <motion.button
             className="md:hidden p-2"
             onClick={() => setIsOpen(!isOpen)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </motion.button>
         </div>
 
         {/* Mobile Navigation */}
-        {isOpen && (
-          <nav className="md:hidden pb-4 space-y-2 bg-slate-950/95 rounded-b-3xl px-2">
+        <motion.div
+          initial={false}
+          animate={
+            isOpen
+              ? { height: 'auto', opacity: 1 }
+              : { height: 0, opacity: 0 }
+          }
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="md:hidden overflow-hidden"
+        >
+          <nav className="pb-4 space-y-2 bg-slate-950/95 rounded-b-3xl px-2">
             {NAVIGATION_ITEMS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="block px-4 py-2 text-slate-200 hover:text-white hover:bg-slate-800 rounded-lg transition"
+                className="block px-4 py-2 text-slate-200 hover:text-white hover:bg-slate-800 rounded-lg transition-colors duration-200"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
@@ -69,15 +124,15 @@ export default function Header() {
             ))}
             <a
               href="#contacto"
-              className="block px-4 py-2 text-white rounded-lg font-medium transition"
+              className="block px-4 py-2 text-white rounded-lg font-medium transition-all duration-200"
               style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.cyan}, ${PARALELO_COLORS.blue})` }}
               onClick={() => setIsOpen(false)}
             >
               Contacto
             </a>
           </nav>
-        )}
+        </motion.div>
       </div>
-    </header>
+    </motion.header>
   );
 }
