@@ -133,14 +133,14 @@ export default function Hero() {
           }}
           className="inline-block mb-8"
         >
-          <div className="px-6 py-3 rounded-full border border-white/20 bg-white/95 shadow-2xl shadow-slate-900/15">
-            <motion.p
-              animate={{ scale: [1, 1.05, 1], rotate: [0, 2, 0] }}
+          <div className="px-8 py-3 rounded-full border border-white/20 bg-white/95 shadow-2xl shadow-slate-900/15">
+            <motion.img
+              src="logo-paralelo.svg"
+              alt="PARALELO"
+              animate={{ scale: [1, 1.03, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="text-sm font-semibold text-slate-900"
-            >
-              ✨ Bienvenido a PARALELO ✨
-            </motion.p>
+              className="h-7 w-auto"
+            />
           </div>
         </motion.div>
 
