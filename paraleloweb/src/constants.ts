@@ -64,7 +64,7 @@ export const SERVICES = [
 export const PORTFOLIO_PROJECTS = [
   { id: 1, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', color: PARALELO_COLORS.cyan },
   { id: 2, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', color: PARALELO_COLORS.pink },
-  { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/renderk9-2.mp4', color: PARALELO_COLORS.green },
+  { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', color: PARALELO_COLORS.green },
   { id: 4, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', color: PARALELO_COLORS.gold },
   { id: 5, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', color: PARALELO_COLORS.blue },
   { id: 6, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', color: PARALELO_COLORS.red },
@@ -90,7 +90,7 @@ export const PORTFOLIO_PROJECTS = [
   { id: 26, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/papas-crunch.mp4', color: PARALELO_COLORS.pink },
   { id: 27, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-4.mp4', color: PARALELO_COLORS.green },
   { id: 28, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', color: PARALELO_COLORS.gold },
-  { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/wandersailcycles.mp4', color: PARALELO_COLORS.blue },
+  { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/WandersailCycles.mp4', color: PARALELO_COLORS.blue },
 ];
 
 export const TESTIMONIALS = [
