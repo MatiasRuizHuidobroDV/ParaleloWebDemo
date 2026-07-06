@@ -115,13 +115,11 @@ export default function Hero() {
           transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           className="inline-block mb-8"
         >
-          <div className="px-8 py-3 rounded-full border border-white/20 bg-white/95 shadow-2xl shadow-slate-900/15">
-            <img
-              src="logo-full.svg"
-              alt="PARALELO"
-              className={`h-7 w-auto ${!prefersReducedMotion ? 'animate-[hero-scroll-pulse_2s_ease-in-out_infinite]' : ''}`}
-            />
-          </div>
+          <img
+            src="logo-full.svg"
+            alt="PARALELO"
+            className={`h-16 w-auto ${!prefersReducedMotion ? 'animate-[hero-scroll-pulse_2s_ease-in-out_infinite]' : ''}`}
+          />
         </motion.div>
 
         {/* Main Title */}
