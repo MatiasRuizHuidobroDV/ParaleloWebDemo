@@ -1,8 +1,14 @@
 const fs = require('fs');
 const path = require('path');
 
-const srcDir = path.join(__dirname, '..', 'src', 'porfolio');
+const srcDir = path.join(__dirname, '..', 'src', 'portfolio');
 const destDir = path.join(__dirname, '..', 'public', 'portfolio');
+
+if (!fs.existsSync(srcDir)) {
+  console.log('Source portfolio directory not found at:', srcDir);
+  console.log('Skipping portfolio sync. Files already in public/portfolio/.');
+  process.exit(0);
+}
 
 function slugifyFile(name) {
   const ext = path.extname(name);

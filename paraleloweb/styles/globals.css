@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins);
   --font-display: var(--font-felt-tip-woman);
+  --font-alt: var(--font-eds-market);
 }
 
 body {

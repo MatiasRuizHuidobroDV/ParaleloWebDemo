@@ -1,12 +1,11 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { PARALELO_COLORS } from '../constants';
 
 export default function About() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
   return (
     <section ref={ref} className="py-32 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">

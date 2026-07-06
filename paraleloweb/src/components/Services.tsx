@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { SERVICES } from '../constants';
 import {
@@ -23,7 +23,6 @@ const iconMap: { [key: string]: React.ComponentType<{ size: number; className?: 
 
 export default function Services() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
   return (
     <section id="servicios" ref={ref} className="py-32 px-4 relative overflow-hidden">

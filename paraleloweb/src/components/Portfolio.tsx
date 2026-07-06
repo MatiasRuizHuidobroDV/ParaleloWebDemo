@@ -1,16 +1,14 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
   const [visibleCount, setVisibleCount] = useState(6);
   const [selected, setSelected] = useState<number | null>(null);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
   const router = useRouter();
   const basePath = router.basePath || '';
@@ -32,7 +30,7 @@ export default function Portfolio() {
   const selectedProject = selected !== null ? PORTFOLIO_PROJECTS.find((p) => p.id === selected) ?? null : null;
 
   return (
-    <section id="portfolio" ref={ref} className="py-32 px-4 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
+    <section id="portfolio" className="py-32 px-4 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
       <div className="absolute inset-0 opacity-5">
         {PORTFOLIO_PROJECTS.map((project, idx) => (
           <motion.div

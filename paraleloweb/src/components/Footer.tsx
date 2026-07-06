@@ -1,16 +1,13 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Camera, Briefcase, MessageCircle } from 'lucide-react';
 import { PARALELO_COLORS } from '../constants';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -20,7 +17,7 @@ export default function Footer() {
   };
 
   return (
-    <footer ref={ref} className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <motion.div

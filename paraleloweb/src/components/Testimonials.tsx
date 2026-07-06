@@ -1,14 +1,12 @@
 'use client';
 
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { TESTIMONIALS } from '../constants';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
 
   // Auto-rotate testimonials
   useEffect(() => {
@@ -27,7 +25,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section ref={ref} className="py-32 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
+    <section className="py-32 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-5">
         <motion.div

@@ -187,14 +187,14 @@ export default function Hero() {
           <motion.span
             animate={{ x: [0, 5, 0], opacity: [0.8, 1, 0.8] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="text-sm uppercase tracking-[0.35em] text-cyan-200/90"
+            className="text-sm uppercase tracking-[0.35em] text-cyan-200/90 font-alt"
           >
             Creatividad con movimiento
           </motion.span>
           <motion.span
             animate={{ rotate: [0, 12, 0] }}
             transition={{ duration: 4, repeat: Infinity }}
-            className="text-sm uppercase tracking-[0.35em] text-fuchsia-200/90"
+            className="text-sm uppercase tracking-[0.35em] text-fuchsia-200/90 font-alt"
           >
             Estrategia digital</motion.span>
         </motion.div>

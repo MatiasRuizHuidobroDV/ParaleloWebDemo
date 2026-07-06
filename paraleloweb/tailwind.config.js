@@ -9,7 +9,8 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-poppins)', 'sans-serif'],
-        display: ['var(--font-dancing-script)', 'serif'],
+        display: ['var(--font-felt-tip-woman)', 'var(--font-poppins)', 'serif'],
+        alt: ['var(--font-eds-market)', 'cursive'],
       },
       colors: {
         paralelo: {
