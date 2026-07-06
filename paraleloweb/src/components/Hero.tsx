@@ -205,7 +205,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1 }}
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+            className="absolute bottom-4 left-1/2 transform -translate-x-1/2"
           >
             <div className="w-12 h-16 border-2 border-white/40 rounded-full flex flex-col justify-center items-center gap-2 p-1 animate-[hero-scroll-pulse_3s_ease-in-out_infinite]">
               <div
