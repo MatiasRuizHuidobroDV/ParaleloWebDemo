@@ -79,6 +79,19 @@ export interface PortfolioProject {
 
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
+    id: 32,
+    category: 'Web',
+    mediaType: 'image',
+    src: 'portfolio/Web/landing-nimbo.webp',
+    thumb: 'portfolio/Web/landing-nimbo.webp',
+    width: 1000,
+    height: 625,
+    color: PARALELO_COLORS.blue,
+    href: 'https://matiasruizhuidobrodv.github.io/landingwebdemo/',
+    title: 'Nimbo',
+    description: 'Landing page de una app de finanzas personales: propuesta de valor, funciones, precios y captura de emails.',
+  },
+  {
     id: 30,
     category: 'Web',
     mediaType: 'image',

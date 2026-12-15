@@ -229,7 +229,7 @@ export default function Portfolio() {
           ))}
         </motion.div>
 
-        <div ref={gridRef} className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {visible.map((project, idx) => (
               <motion.div
@@ -242,7 +242,7 @@ export default function Portfolio() {
                 {...(project.href
                   ? {}
                   : { role: 'button', tabIndex: 0, 'aria-label': `Ver proyecto de ${project.category} ${idx + 1}` })}
-                className="group relative mb-6 break-inside-avoid rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-blue-500"
+                className="group relative flex flex-col h-full rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-blue-500"
                 onClick={(e) => { if (!project.href) openProject(project.id, e.currentTarget); }}
                 onKeyDown={(e) => {
                   if (project.href || e.target !== e.currentTarget) return;
@@ -254,7 +254,7 @@ export default function Portfolio() {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
-                <div className="w-full relative overflow-hidden" style={{ aspectRatio: `${project.width} / ${project.height}` }}>
+                <div className="w-full aspect-[4/3] relative overflow-hidden">
                   <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={project.title ? `Captura de ${project.title}` : `${project.category} — proyecto ${idx + 1}`} />
 
                   <motion.div
@@ -274,22 +274,29 @@ export default function Portfolio() {
                   </motion.div>
                 </div>
 
-                {project.href && (
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-gray-900">
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="after:absolute after:inset-0 focus:outline-none"
-                      >
-                        {project.title}
-                        <span className="sr-only"> (abre en una pestaña nueva)</span>
-                      </a>
-                    </h3>
-                    <p className="mt-1 text-sm text-gray-600">{project.description}</p>
-                  </div>
-                )}
+                {/* Same caption height on every card keeps each grid row aligned. */}
+                <div className="h-32 p-5 flex flex-col justify-center">
+                  {project.href ? (
+                    <>
+                      <h3 className="text-lg font-bold text-gray-900">
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {project.title}
+                          <span className="sr-only"> (abre en una pestaña nueva)</span>
+                        </a>
+                      </h3>
+                      <p className="mt-1 text-sm text-gray-600 line-clamp-2">{project.description}</p>
+                    </>
+                  ) : (
+                    <span className="text-sm font-bold uppercase tracking-wider" style={{ color: project.color }}>
+                      {project.category}
+                    </span>
+                  )}
+                </div>
 
                 <motion.div
                   initial={{ width: 0 }}
