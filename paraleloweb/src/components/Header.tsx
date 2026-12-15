@@ -1,15 +1,15 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAVIGATION_ITEMS, PARALELO_COLORS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { assetPath } from '../utils/assetPath';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
 
@@ -25,8 +25,6 @@ export default function Header() {
     ['rgba(51, 65, 85, 0.3)', 'rgba(51, 65, 85, 0.6)']
   );
   const logoScale = useTransform(scrollY, [0, 100], [1, 0.85]);
-
-  if (!mounted) return null;
 
   return (
     <motion.header
@@ -47,7 +45,7 @@ export default function Header() {
           >
             <Link href="/" className="flex items-center gap-2">
               <motion.img
-                src="logo-icon.svg"
+                src={assetPath('logo-icon.svg')}
                 alt="Paralelo"
                 style={prefersReducedMotion ? {} : { scale: logoScale }}
                 className="h-8 w-auto"
@@ -92,6 +90,8 @@ export default function Header() {
           <motion.button
             className="md:hidden p-2"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.3 }}

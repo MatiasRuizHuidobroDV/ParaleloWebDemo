@@ -12,7 +12,7 @@ export default function About() {
   const bgY = useTransform(scrollYProgress, [0, 1], [0, -80]);
 
   return (
-    <section ref={ref} className="py-32 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
+    <section id="nosotros" ref={ref} className="py-32 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
       {/* Background decorative elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
         <div

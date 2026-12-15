@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
-import { useRouter } from 'next/router';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { seededRandom } from '../utils/seededRandom';
+import { assetPath } from '../utils/assetPath';
 
-function MediaSkeleton({ src, type }: { src: string; type: 'image' | 'video' }) {
+function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
   const [loaded, setLoaded] = useState(false);
   const handleLoad = useCallback(() => setLoaded(true), []);
 
@@ -18,17 +19,21 @@ function MediaSkeleton({ src, type }: { src: string; type: 'image' | 'video' }) 
       {type === 'image' ? (
         <img
           src={src}
-          alt=""
+          alt={alt}
+          loading="lazy"
           className={`w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={handleLoad}
         />
       ) : (
         <video
-          src={src}
-          autoPlay
+          src={`${src}#t=0.1`}
+          preload="metadata"
+          aria-label={alt}
           muted
           playsInline
           loop
+          onMouseEnter={(e) => { void e.currentTarget.play().catch(() => {}); }}
+          onMouseLeave={(e) => e.currentTarget.pause()}
           className={`w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onLoadedData={handleLoad}
         />
@@ -37,10 +42,19 @@ function MediaSkeleton({ src, type }: { src: string; type: 'image' | 'video' }) 
   );
 }
 
+// Grid shows a small WebP for images; videos load metadata only (first frame)
+// and play on hover. The full-size file is loaded only in the modal.
+function thumbFor(p: { src: string; mediaType: string }): string {
+  if (p.mediaType !== 'image') return p.src;
+  const base = p.src.split('/').pop()!.replace(/\.[^.]+$/, '');
+  return `portfolio/thumbs/${base}.webp`;
+}
+
+const rand = seededRandom(303);
 const portfolioBgDots = PORTFOLIO_PROJECTS.map((project) => ({
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  delay: Math.random() * 2,
+  left: rand() * 100,
+  top: rand() * 100,
+  delay: rand() * 2,
   color: project.color,
 }));
 
@@ -52,9 +66,27 @@ export default function Portfolio() {
   const gridRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const router = useRouter();
-  const basePath = router.basePath || '';
-  const assetSrc = (path: string) => basePath ? `${basePath}/${path}` : path;
+  const assetSrc = assetPath;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  // Modal: Escape to close, lock body scroll, move focus in and restore it on close.
+  useEffect(() => {
+    if (selected === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+    const trigger = lastTriggerRef.current;
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus();
+    };
+  }, [selected]);
 
   const categories = [
     'Todos',
@@ -71,9 +103,10 @@ export default function Portfolio() {
 
   const selectedProject = selected !== null ? PORTFOLIO_PROJECTS.find((p) => p.id === selected) ?? null : null;
 
-  const handleCardClick = (id: number, e: React.MouseEvent) => {
-    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    setCardRects(new Map(cardRects.set(id, rect)));
+  const openProject = (id: number, el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    setCardRects((prev) => new Map(prev).set(id, rect));
+    lastTriggerRef.current = el;
     setSelected(id);
   };
 
@@ -191,13 +224,23 @@ export default function Portfolio() {
                   rotateY: 5,
                   boxShadow: '0 25px 50px rgba(0,0,0,0.2)'
                 }}
-                className="group relative rounded-3xl overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer"
-                onClick={(e) => handleCardClick(project.id, e)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Ver proyecto de ${project.category} ${idx + 1}`}
+                className="group relative rounded-3xl overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
+                onClick={(e) => openProject(project.id, e.currentTarget)}
+                onKeyDown={(e) => {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProject(project.id, e.currentTarget);
+                  }
+                }}
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
                 <div className="w-full h-64 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
-                  <MediaSkeleton src={assetSrc(project.src)} type={project.mediaType} />
+                  <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={`${project.category} — proyecto ${idx + 1}`} />
 
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -255,6 +298,9 @@ export default function Portfolio() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Proyecto de ${selectedProject.category}`}
               className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
               onClick={() => setSelected(null)}
             >
@@ -278,11 +324,11 @@ export default function Portfolio() {
                   <span className="text-sm font-bold uppercase tracking-wider" style={{ color: selectedProject.color }}>
                     {selectedProject.category}
                   </span>
-                  <button onClick={() => setSelected(null)} className="text-gray-500 hover:text-gray-900 font-bold text-2xl leading-none px-2">×</button>
+                  <button ref={closeButtonRef} aria-label="Cerrar" onClick={() => setSelected(null)} className="text-gray-500 hover:text-gray-900 font-bold text-2xl leading-none px-2">×</button>
                 </div>
                 <div className="flex-1 overflow-auto bg-black flex items-center justify-center">
                   {selectedProject.mediaType === 'image' ? (
-                    <img src={assetSrc(selectedProject.src)} alt="" className="max-h-[70vh] w-auto object-contain" />
+                    <img src={assetSrc(selectedProject.src)} alt={`${selectedProject.category} — proyecto ampliado`} className="max-h-[70vh] w-auto object-contain" />
                   ) : (
                     <video src={assetSrc(selectedProject.src)} controls autoPlay muted playsInline className="max-h-[70vh] w-full" />
                   )}

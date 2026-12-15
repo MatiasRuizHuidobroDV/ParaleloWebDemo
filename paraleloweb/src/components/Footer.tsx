@@ -2,16 +2,20 @@
 
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, Camera, Briefcase, MessageCircle } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { PARALELO_COLORS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { seededRandom } from '../utils/seededRandom';
+import { assetPath } from '../utils/assetPath';
+
+const rand = seededRandom(202);
 
 const footerParticles = [...Array(15)].map(() => ({
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  delay: Math.random() * 5,
-  dx: Math.random() * 200 - 100,
-  dy: Math.random() * 200 - 100,
+  left: rand() * 100,
+  top: rand() * 100,
+  delay: rand() * 5,
+  dx: rand() * 200 - 100,
+  dy: rand() * 200 - 100,
 }));
 
 export default function Footer() {
@@ -150,7 +154,7 @@ export default function Footer() {
                   className="bg-green-500/20 border border-green-400/50 rounded-2xl p-6 backdrop-blur-sm"
                 >
                   <p className={`text-green-300 font-semibold text-lg ${!prefersReducedMotion ? 'animate-[footer-pulse_0.5s_ease-in-out_infinite]' : ''}`}>
-                    ¡Gracias! Nos pondremos en contacto pronto. ✨
+                    Abriendo tu aplicación de correo… Si no se abre, escribinos a info@paralelo.ar
                   </p>
                 </motion.div>
               )}
@@ -174,7 +178,7 @@ export default function Footer() {
               className="mb-6"
             >
               <img
-                src="logo-full.svg"
+                src={assetPath('logo-full.svg')}
                 alt="Paralelo"
                 className="h-10 w-auto"
               />
@@ -210,7 +214,7 @@ export default function Footer() {
                 >
                   <motion.a
                     whileHover={{ x: 5, color: PARALELO_COLORS.cyan }}
-                    href="#"
+                    href="#servicios"
                     className="hover:text-white transition-colors duration-300"
                   >
                     {service}
@@ -231,9 +235,9 @@ export default function Footer() {
               Empresa
             </h4>
             <ul className="space-y-4 text-gray-400">
-              {['Sobre Nosotros', 'Portfolio', 'Blog', 'Carreras'].map((item, idx) => (
+              {[{ label: 'Sobre Nosotros', href: '#nosotros' }, { label: 'Portfolio', href: '#portfolio' }, { label: 'Contacto', href: '#contacto' }].map((item, idx) => (
                 <motion.li
-                  key={item}
+                  key={item.label}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: idx * 0.1 + 0.6 }}
@@ -241,10 +245,10 @@ export default function Footer() {
                 >
                   <motion.a
                     whileHover={{ x: 5, color: PARALELO_COLORS.pink }}
-                    href="#"
+                    href={item.href}
                     className="hover:text-white transition-colors duration-300"
                   >
-                    {item}
+                    {item.label}
                   </motion.a>
                 </motion.li>
               ))}
@@ -273,13 +277,6 @@ export default function Footer() {
                 whileHover={{ scale: 1.02 }}
                 className="flex items-center gap-4 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
               >
-                <Phone size={20} className="text-green-400" />
-                <a href="tel:+5491112345678" className="hover:text-white transition-colors">+54 9 11 1234 5678</a>
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                className="flex items-center gap-4 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
-              >
                 <MapPin size={20} className="text-red-400" />
                 <span>Buenos Aires, Argentina</span>
               </motion.div>
@@ -296,9 +293,7 @@ export default function Footer() {
           className="flex justify-center gap-6 mb-12"
         >
           {[
-            { icon: Camera, label: 'Instagram', color: PARALELO_COLORS.pink },
-            { icon: Briefcase, label: 'LinkedIn', color: PARALELO_COLORS.blue },
-            { icon: MessageCircle, label: 'Twitter', color: PARALELO_COLORS.cyan },
+            // TODO: add Instagram/LinkedIn entries here once real profile URLs exist.
             { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'mailto:info@paralelo.ar' },
           ].map((social, idx) => {
             const Icon = social.icon;
@@ -320,7 +315,7 @@ export default function Footer() {
                   boxShadow: `0 10px 30px ${social.color}40`
                 }}
                 whileTap={{ scale: 0.9 }}
-                href={social.href || '#'}
+                href={social.href}
                 className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/40 transition-all duration-300 shadow-xl"
                 aria-label={social.label}
               >

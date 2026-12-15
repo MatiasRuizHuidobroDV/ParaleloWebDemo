@@ -1,29 +1,29 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { PARALELO_COLORS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { seededRandom } from '../utils/seededRandom';
+import { assetPath } from '../utils/assetPath';
+
+const rand = seededRandom(101);
 
 const heroParticles = [...Array(20)].map((_, i) => ({
-  x: Math.random() * 120 - 60,
-  y: Math.random() * 120 - 60,
-  duration: Math.random() * 8 + 4,
-  delay: Math.random() * 5,
-  size: Math.random() * 3 + 1,
-  left: Math.random() * 100,
-  top: Math.random() * 100,
+  x: rand() * 120 - 60,
+  y: rand() * 120 - 60,
+  duration: rand() * 8 + 4,
+  delay: rand() * 5,
+  size: rand() * 3 + 1,
+  left: rand() * 100,
+  top: rand() * 100,
   color: Object.values(PARALELO_COLORS)[i % 6],
 }));
 
 export default function Hero() {
-  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 300], [0, -50]);
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
-
-  if (!mounted) return null;
 
   return (
     <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -116,7 +116,7 @@ export default function Hero() {
           className="inline-block mb-8"
         >
           <img
-            src="logo-full.svg"
+            src={assetPath('logo-full.svg')}
             alt="PARALELO"
             className={`h-16 w-auto ${!prefersReducedMotion ? 'animate-[hero-scroll-pulse_2s_ease-in-out_infinite]' : ''}`}
           />
