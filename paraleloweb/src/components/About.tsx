@@ -146,9 +146,6 @@ export default function About() {
               >
                 {/* Soft sheen for depth */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-black/10 pointer-events-none" />
-                <span className="absolute top-2.5 left-3 text-[11px] font-bold tracking-widest opacity-60">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
                 <span className="relative font-bold uppercase tracking-wide text-[11px] sm:text-xs lg:text-sm leading-tight break-words hyphens-auto transition-transform duration-300 group-hover:-translate-y-0.5">
                   {item.name}
                 </span>
