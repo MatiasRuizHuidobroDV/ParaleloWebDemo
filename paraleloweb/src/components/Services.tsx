@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
-import { SERVICES } from '../constants';
+import { SERVICES, PARALELO_COLORS } from '../constants';
 import {
   Palette,
   Code,
@@ -26,7 +26,7 @@ export default function Services() {
   const ref = useRef(null);
 
   return (
-    <section id="servicios" ref={ref} className="py-32 px-4 relative overflow-hidden">
+    <section id="servicios" ref={ref} className="py-20 md:py-28 px-4 bg-gray-50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header - clip-path reveal */}
         <motion.div
@@ -34,7 +34,7 @@ export default function Services() {
           whileInView={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0 0)' }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-14"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -43,8 +43,8 @@ export default function Services() {
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
-            <div className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-100 to-purple-100 border border-gray-200">
-              <span className="font-semibold text-gray-700">Nuestros Servicios</span>
+            <div className="text-sm uppercase tracking-[0.2em]">
+              <span className="font-semibold text-gray-500">Nuestros Servicios</span>
             </div>
           </motion.div>
 
@@ -53,7 +53,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
           >
             Disciplinas que Conectan
           </motion.h2>
@@ -156,8 +156,8 @@ export default function Services() {
             href="#portfolio"
             whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-            style={{ background: `linear-gradient(135deg, ${SERVICES[4].color}, ${SERVICES[0].color})` }}
+            className="inline-block px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-lg"
+            style={{ backgroundColor: PARALELO_COLORS.blue }}
           >
             <motion.span
               whileHover={{ x: 5 }}

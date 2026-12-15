@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -9,14 +10,39 @@ import { assetPath } from '../utils/assetPath';
 function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
   const [loaded, setLoaded] = useState(false);
   const handleLoad = useCallback(() => setLoaded(true), []);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Media can finish loading before React hydrates, so its load event is missed.
+  useEffect(() => {
+    if ((videoRef.current && videoRef.current.readyState >= 2) || imgRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, []);
+
+  // No hover on touch devices: play the preview while it is mostly on screen.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !window.matchMedia('(hover: none)').matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="w-full h-full relative">
       {!loaded && (
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300 animate-pulse rounded-2xl" />
+        <div className="absolute inset-0 bg-gray-200 animate-pulse" />
       )}
       {type === 'image' ? (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading="lazy"
@@ -25,6 +51,7 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
         />
       ) : (
         <video
+          ref={videoRef}
           src={`${src}#t=0.1`}
           preload="metadata"
           aria-label={alt}
@@ -62,36 +89,57 @@ export default function Portfolio() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  // Modal: Escape to close, lock body scroll, move focus in and restore it on close.
-  useEffect(() => {
-    if (selected === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null);
-    };
-    document.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-    const trigger = lastTriggerRef.current;
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      trigger?.focus();
-    };
-  }, [selected]);
-
   const categories = [
     'Todos',
     ...new Set(PORTFOLIO_PROJECTS.map((p) => p.category)),
   ];
 
-  const filtered =
-    filter === 'Todos'
-      ? PORTFOLIO_PROJECTS
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === filter);
+  const filtered = useMemo(
+    () => (filter === 'Todos' ? PORTFOLIO_PROJECTS : PORTFOLIO_PROJECTS.filter((p) => p.category === filter)),
+    [filter],
+  );
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
+
+  const filteredIds: number[] = useMemo(() => filtered.map((p) => p.id), [filtered]);
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      setSelected((cur) => {
+        if (cur === null || filteredIds.length === 0) return cur;
+        const i = filteredIds.indexOf(cur);
+        return filteredIds[(i + dir + filteredIds.length) % filteredIds.length];
+      });
+    },
+    [filteredIds],
+  );
+
+  const modalOpen = selected !== null;
+
+  // Modal: lock body scroll, move focus in and restore it on close.
+  useEffect(() => {
+    if (!modalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+    const trigger = lastTriggerRef.current;
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus();
+    };
+  }, [modalOpen]);
+
+  // Modal keyboard: Escape closes, arrows navigate.
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [modalOpen, step]);
 
   const selectedProject = selected !== null ? PORTFOLIO_PROJECTS.find((p) => p.id === selected) ?? null : null;
 
@@ -110,14 +158,14 @@ export default function Portfolio() {
     : null;
 
   return (
-    <section id="portfolio" className="py-32 px-4 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
+    <section id="portfolio" className="py-20 md:py-28 px-4 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-14"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -126,8 +174,8 @@ export default function Portfolio() {
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
-            <div className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-gray-200">
-              <span className="font-semibold text-gray-700">Nuestro Portfolio</span>
+            <div className="text-sm uppercase tracking-[0.2em]">
+              <span className="font-semibold text-gray-500">Nuestro Portfolio</span>
             </div>
           </motion.div>
           <motion.h2
@@ -135,7 +183,7 @@ export default function Portfolio() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-purple-800 to-gray-900 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
           >
             Mundos que Creamos
           </motion.h2>
@@ -167,9 +215,9 @@ export default function Portfolio() {
               onClick={() => { setFilter(cat); setVisibleCount(6); }}
               whileHover={{ scale: 1.05, boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
               whileTap={{ scale: 0.95 }}
-              className={`px-8 py-3 rounded-2xl font-bold text-lg transition-all duration-300 ${
+              className={`px-6 py-2.5 rounded-lg font-semibold text-base transition-all duration-300 ${
                 filter === cat
-                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-xl'
+                  ? 'bg-gray-900 text-white shadow-md'
                   : 'bg-white border-2 border-gray-200 text-gray-700 hover:border-gray-300 shadow-lg hover:shadow-xl'
               }`}
             >
@@ -178,31 +226,20 @@ export default function Portfolio() {
           ))}
         </motion.div>
 
-        <motion.div ref={gridRef} layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div ref={gridRef} className="columns-1 sm:columns-2 lg:columns-3 gap-6">
           <AnimatePresence mode="popLayout">
             {visible.map((project, idx) => (
               <motion.div
                 key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.1,
-                  type: "spring",
-                  stiffness: idx === 0 ? 150 : 100,
-                  damping: idx === 0 ? 10 : 14,
-                }}
-                whileHover={{
-                  y: -20,
-                  scale: 1.03,
-                  boxShadow: '0 25px 50px rgba(0,0,0,0.2)'
-                }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                transition={{ duration: 0.4, delay: (idx % 6) * 0.05 }}
+                whileHover={{ y: -4 }}
                 role="button"
                 tabIndex={0}
                 aria-label={`Ver proyecto de ${project.category} ${idx + 1}`}
-                className="group relative rounded-3xl overflow-hidden bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
+                className="group relative mb-6 break-inside-avoid rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
                 onClick={(e) => openProject(project.id, e.currentTarget)}
                 onKeyDown={(e) => {
                   if (e.target !== e.currentTarget) return;
@@ -214,7 +251,7 @@ export default function Portfolio() {
               >
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
-                <div className="w-full h-64 relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                <div className="w-full relative overflow-hidden" style={{ aspectRatio: `${project.width} / ${project.height}` }}>
                   <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={`${project.category} — proyecto ${idx + 1}`} />
 
                   <motion.div
@@ -245,7 +282,7 @@ export default function Portfolio() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {hasMore && (
           <motion.div
@@ -256,10 +293,10 @@ export default function Portfolio() {
             className="text-center mt-16"
           >
             <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setVisibleCount((c) => c + 6)}
-              className="px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-xl bg-gradient-to-r from-gray-800 to-gray-600 hover:from-gray-700 hover:to-gray-500"
+              className="px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-md bg-gray-900 hover:bg-gray-700"
             >
               Cargar Más Proyectos
             </motion.button>
@@ -292,7 +329,7 @@ export default function Portfolio() {
                     : { scale: 0.9, opacity: 0 }
                 }
                 transition={{ duration: 0.4, type: "spring", stiffness: 200, damping: 20 }}
-                className="bg-white rounded-3xl overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl"
+                className="bg-white rounded-xl overflow-hidden max-w-5xl w-full max-h-[90vh] flex flex-col shadow-lg"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex justify-between items-center p-4 border-b">
@@ -301,11 +338,25 @@ export default function Portfolio() {
                   </span>
                   <button ref={closeButtonRef} aria-label="Cerrar" onClick={() => setSelected(null)} className="text-gray-500 hover:text-gray-900 font-bold text-2xl leading-none px-2">×</button>
                 </div>
-                <div className="flex-1 overflow-auto bg-black flex items-center justify-center">
+                <div className="relative flex-1 overflow-auto bg-black flex items-center justify-center">
+                  <button
+                    onClick={() => step(-1)}
+                    aria-label="Proyecto anterior"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-gray-900 flex items-center justify-center"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    onClick={() => step(1)}
+                    aria-label="Proyecto siguiente"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-gray-900 flex items-center justify-center"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
                   {selectedProject.mediaType === 'image' ? (
                     <img src={assetSrc(selectedProject.src)} alt={`${selectedProject.category} — proyecto ampliado`} className="max-h-[70vh] w-auto object-contain" />
                   ) : (
-                    <video src={assetSrc(selectedProject.src)} controls autoPlay muted playsInline className="max-h-[70vh] w-full" />
+                    <video key={selectedProject.id} src={assetSrc(selectedProject.src)} controls autoPlay muted playsInline className="max-h-[70vh] w-full" />
                   )}
                 </div>
               </motion.div>

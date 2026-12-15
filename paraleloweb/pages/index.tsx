@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { assetPath } from '../src/utils/assetPath';
 import Header from '../src/components/Header';
 import Hero from '../src/components/Hero';
 import About from '../src/components/About';
@@ -24,9 +25,30 @@ export default function Home() {
         />
         <meta property="og:locale" content="es_AR" />
         <meta name="theme-color" content="#020617" />
+        <link rel="icon" href={assetPath('favicon.ico')} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'PARALELO',
+              description:
+                'Agencia multimedia argentina: diseño gráfico, web, audiovisual y motion graphics.',
+              email: 'info@paralelo.ar',
+              address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+            }),
+          }}
+        />
       </Head>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:text-gray-900 focus:px-4 focus:py-2 focus:rounded-lg"
+      >
+        Saltar al contenido
+      </a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Services />

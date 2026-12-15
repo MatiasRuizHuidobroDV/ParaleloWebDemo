@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
@@ -12,6 +12,15 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
   const headerHeight = useTransform(scrollY, [0, 100], [80, 60]);
   const headerBg = useTransform(
@@ -65,7 +74,7 @@ export default function Header() {
                 className="text-slate-200 hover:text-white font-medium transition-colors duration-300 relative group"
               >
                 {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
           </nav>
@@ -80,7 +89,7 @@ export default function Header() {
             <a
               href="#contacto"
               className="px-6 py-2 rounded-lg font-medium text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 inline-block"
-              style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.cyan}, ${PARALELO_COLORS.blue})` }}
+              style={{ backgroundColor: PARALELO_COLORS.blue }}
             >
               Contacto
             </a>
@@ -125,7 +134,7 @@ export default function Header() {
             <a
               href="#contacto"
               className="block px-4 py-2 text-white rounded-lg font-medium transition-all duration-200"
-              style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.cyan}, ${PARALELO_COLORS.blue})` }}
+              style={{ backgroundColor: PARALELO_COLORS.blue }}
               onClick={() => setIsOpen(false)}
             >
               Contacto

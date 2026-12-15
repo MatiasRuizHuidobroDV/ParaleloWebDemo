@@ -1,129 +1,43 @@
 # PARALELO - Landing Page
 
-Una landing page moderna para la agencia multimedia PARALELO, basada en su manual de marca.
+Sitio de una sola página para la agencia multimedia PARALELO. Next.js (Pages Router, exportación estática), React 19, Tailwind CSS 4, Framer Motion y lucide-react.
 
-## 🚀 Características
+## Desarrollo
 
-- **Diseño Responsivo**: Optimizado para desktop, tablet y móvil
-- **Animaciones Suaves**: Implementadas con Framer Motion
-- **Paleta de Colores Personalizada**: Basada en el manual de marca PARALELO
-- **Fuentes Personalizadas**: Felt Tip Woman (headers) y Poppins (body)
-- **Componentes Reutilizables**: Arquitectura modular con React
-- **SEO Optimizado**: Meta tags y estructura semántica
-
-## 🎨 Identidad Visual
-
-### Colores PARALELO
-- **Cian**: #00adc8
-- **Rosa**: #f49dd3
-- **Verde**: #185d1a
-- **Dorado**: #f4c153
-- **Azul**: #4773fc
-- **Rojo**: #e7503b
-
-### Tipografía
-- **Headers**: Felt Tip Woman (vintage aesthetic)
-- **Body**: Poppins (modern, readable)
-
-## 🛠️ Tecnologías
-
-- **Framework**: Next.js 16
-- **Styling**: Tailwind CSS
-- **Animaciones**: Framer Motion
-- **Iconos**: Lucide React
-- **Formularios**: React Hook Form
-- **Validación**: Zod
-
-## 📁 Estructura del Proyecto
-
-```
-paraleloweb/
-├── src/
-│   ├── components/
-│   │   ├── Header.tsx
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── Services.tsx
-│   │   ├── Portfolio.tsx
-│   │   ├── Testimonials.tsx
-│   │   └── Footer.tsx
-│   └── constants.ts
-├── pages/
-│   ├── index.tsx
-│   └── _app.tsx
-├── styles/
-│   └── globals.css
-├── public/
-└── tailwind.config.js
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build      # exporta el sitio estático a out/
 ```
 
-## 🚀 Instalación y Ejecución
+## Estructura
 
-1. **Instalar dependencias**:
-   ```bash
-   npm install
-   ```
+```
+pages/            index.tsx (metadatos SEO, JSON-LD), _app.tsx (fuentes), _document.tsx
+src/components/   Header, Hero, About, Services, Portfolio, Testimonials (oculto), Footer
+src/constants.ts  colores de marca, navegación, servicios, proyectos, testimonios
+src/utils/        assetPath.ts (prefijo basePath para archivos de public/)
+styles/           globals.css (Tailwind 4 + @theme)
+scripts/          make-thumbs.js, compress-images.js, compress-videos.js
+public/portfolio/ medios del portfolio (3D, Grafico, Motion, thumbs)
+```
 
-2. **Ejecutar en modo desarrollo**:
-   ```bash
-   npm run dev
-   ```
+## Agregar un proyecto al portfolio
 
-3. **Acceder a la aplicación**:
-   - Local: http://localhost:3000
-   - Network: http://192.168.x.x:3000
+1. Copiar el archivo a `public/portfolio/<3D|Grafico|Motion>/` con nombre en minúsculas y sin acentos ni espacios.
+2. Videos: `FFMPEG=ruta/ffmpeg node scripts/compress-videos.js <carpeta-salida>` y copiar el resultado de vuelta (máx. 1280px, H.264).
+   Imágenes: `node scripts/compress-images.js <carpeta-salida>` (máx. 2000px).
+3. Imágenes: `node scripts/make-thumbs.js` genera las miniaturas WebP que usa la grilla.
+4. Agregar la entrada en `PORTFOLIO_PROJECTS` (`src/constants.ts`) con `width` y `height` reales; se usan para mantener la proporción en la grilla.
 
-## 📱 Secciones
+## Despliegue
 
-### 1. Header
-- Navegación responsive con menú móvil
-- Logo PARALELO con colores característicos
-- Call-to-action principal
+GitHub Actions (`.github/workflows/gh-pages.yml`) ejecuta lint, typecheck y build en cada push a `main` y publica `out/` en GitHub Pages. El `basePath` se toma de `GITHUB_REPOSITORY` y se expone como `NEXT_PUBLIC_BASE_PATH`; usar siempre `assetPath()` para rutas a `public/`.
 
-### 2. Hero
-- Título impactante con gradiente animado
-- Animaciones de "mundos paralelos"
-- Botones de acción principales
+## Pendiente
 
-### 3. About
-- Explicación del concepto PARALELO
-- Disciplines grid (Creatividad, Tecnología, Estrategia)
-- Paleta de colores interactiva
-
-### 4. Services
-- 6 servicios principales con iconos
-- Cards con hover effects
-- Colores de la paleta PARALELO
-
-### 5. Portfolio
-- Grid responsive de proyectos
-- Filtros por categoría
-- Animaciones de entrada
-
-### 6. Testimonials
-- Carrusel de testimonios
-- Sistema de calificación
-- Información de clientes
-
-### 7. Footer
-- Formulario de contacto
-- Información de la empresa
-- Redes sociales
-- Enlaces legales
-
-## 🎯 Próximos Pasos
-
-- [ ] Agregar imágenes reales del portfolio
-- [ ] Implementar formulario funcional de contacto
-- [ ] Agregar página de casos de estudio
-- [ ] Implementar blog/newsletter
-- [ ] SEO avanzado y analytics
-- [ ] Testing completo y optimización
-
-## 📄 Licencia
-
-Este proyecto es parte del portfolio de desarrollo web.
-
----
-
-**PARALELO** - Diseño que vive en mundos paralelos ✨
+- Reemplazar testimonios de ejemplo (`TESTIMONIALS`) y volver a montar `<Testimonials />` en `pages/index.tsx`.
+- Teléfono y redes sociales reales en `Footer.tsx`.
+- URL canónica, `og:image`, `sitemap.xml` (requieren el dominio final).

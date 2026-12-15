@@ -23,7 +23,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white relative overflow-hidden">
+    <footer className="bg-gray-950 text-white relative overflow-hidden">
       {/* Animated Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-10">
         <div
@@ -35,7 +35,7 @@ export default function Footer() {
       </div>
 
       {/* CTA Section */}
-      <section id="contacto" className="py-32 px-4 border-b border-gray-700/50 relative z-10">
+      <section id="contacto" className="py-20 md:py-28 px-4 border-b border-gray-700/50 relative z-10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -51,8 +51,8 @@ export default function Footer() {
               viewport={{ once: true }}
               className="inline-block"
             >
-              <div className="px-8 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                <span className="font-bold text-xl">¿Listos para comenzar?</span>
+              <div className="text-sm uppercase tracking-[0.2em]">
+                <span className="font-semibold text-gray-300">¿Listos para comenzar?</span>
               </div>
             </motion.div>
 
@@ -61,7 +61,7 @@ export default function Footer() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent"
+              className="text-4xl md:text-6xl font-bold text-white"
             >
               Conectemos Mundos
             </motion.h2>
@@ -97,8 +97,8 @@ export default function Footer() {
                 whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(71, 115, 252, 0.3)' }}
                 whileTap={{ scale: 0.95 }}
                 type="submit"
-                className="px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-                style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})` }}
+                className="px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-lg"
+                style={{ backgroundColor: PARALELO_COLORS.blue }}
               >
                 <motion.span
                   whileHover={{ x: 3 }}
@@ -160,7 +160,7 @@ export default function Footer() {
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-bold text-xl mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <h4 className="font-bold text-lg mb-6 text-white">
               Servicios
             </h4>
             <ul className="space-y-4 text-gray-400">
@@ -191,7 +191,7 @@ export default function Footer() {
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-bold text-xl mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <h4 className="font-bold text-lg mb-6 text-white">
               Empresa
             </h4>
             <ul className="space-y-4 text-gray-400">
@@ -222,7 +222,7 @@ export default function Footer() {
             transition={{ duration: 0.8, delay: 0.6 }}
             viewport={{ once: true }}
           >
-            <h4 className="font-bold text-xl mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+            <h4 className="font-bold text-lg mb-6 text-white">
               Contacto
             </h4>
             <div className="space-y-6 text-gray-400">

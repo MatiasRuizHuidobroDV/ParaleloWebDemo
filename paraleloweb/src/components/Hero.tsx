@@ -65,9 +65,8 @@ export default function Hero() {
         >
           Diseño que vive en{' '}
           <span
-            className={`inline-block bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-sky-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(0,0,0,0.5)] `}
-            style={{ backgroundSize: '200% 200%' }}
-          >
+            className={`inline-block text-cyan-300 `}
+                      >
             mundos paralelos
           </span>
         </motion.h1>
@@ -108,8 +107,8 @@ export default function Hero() {
             href="#portfolio"
             whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)' }}
             whileTap={{ scale: 0.95 }}
-            className="px-10 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 shadow-2xl"
-            style={{ background: `linear-gradient(135deg, ${PARALELO_COLORS.blue}, ${PARALELO_COLORS.cyan})` }}
+            className="px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-lg"
+            style={{ backgroundColor: PARALELO_COLORS.blue }}
           >
             <motion.span
               whileHover={{ x: 5 }}
@@ -122,7 +121,7 @@ export default function Hero() {
             href="#contacto"
             whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(255,255,255,0.5)' }}
             whileTap={{ scale: 0.95 }}
-            className="px-10 py-4 rounded-2xl font-bold text-lg border-2 border-white/30 text-white backdrop-blur-sm transition-all duration-300 shadow-2xl"
+            className="px-8 py-3.5 rounded-lg font-semibold text-base border-2 border-white/30 text-white backdrop-blur-sm transition-all duration-300 shadow-lg"
           >
             <motion.span
               whileHover={{ x: 5 }}

@@ -1,17 +1,15 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { PARALELO_COLORS } from '../constants';
 import { Lightbulb, Cpu, BarChart3 } from 'lucide-react';
 
 export default function About() {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, -80]);
 
   return (
-    <section id="nosotros" ref={ref} className="py-32 px-4 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
+    <section id="nosotros" ref={ref} className="py-20 md:py-28 px-4 bg-white relative overflow-hidden">
       {/* Background decorative elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
         <div
@@ -24,15 +22,6 @@ export default function About() {
         />
       </div>
 
-      {/* Parallax background element */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-      >
-        <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-48 h-48 rounded-full bg-gradient-to-tr from-pink-400 to-purple-500 blur-3xl" />
-      </motion.div>
-
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header - slide from left instead of standard fade-up */}
         <motion.div
@@ -40,7 +29,7 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-14"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -49,8 +38,8 @@ export default function About() {
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
-            <div className="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-100 to-pink-100 border border-gray-200">
-              <span className="font-semibold text-gray-700">Nuestro Universo</span>
+            <div className="text-sm uppercase tracking-[0.2em]">
+              <span className="font-semibold text-gray-500">Nuestro Universo</span>
             </div>
           </motion.div>
 
@@ -59,7 +48,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
           >
             ¿Qué es PARALELO?
           </motion.h2>
@@ -158,7 +147,7 @@ export default function About() {
                   className="w-full aspect-square rounded-xl mb-3 shadow-md"
                   style={{ backgroundColor: item.color }}
                 />
-                <p className="font-semibold text-gray-700">{item.name}</p>
+                <p className="font-semibold text-gray-500">{item.name}</p>
               </motion.div>
             ))}
           </div>

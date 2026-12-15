@@ -37,7 +37,7 @@ export default function Testimonials() {
 
   return (
     <section
-      className="py-32 px-4 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden"
+      className="py-20 md:py-28 px-4 bg-gray-50 relative overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -59,7 +59,7 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-14"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -68,8 +68,8 @@ export default function Testimonials() {
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
-            <div className="px-6 py-3 rounded-full bg-gradient-to-r from-yellow-100 to-orange-100 border border-gray-200">
-              <span className="font-semibold text-gray-700">Testimonios</span>
+            <div className="text-sm uppercase tracking-[0.2em]">
+              <span className="font-semibold text-gray-500">Testimonios</span>
             </div>
           </motion.div>
 
@@ -78,7 +78,7 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-gray-900 via-orange-800 to-gray-900 bg-clip-text text-transparent"
+            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
           >
             Lo que dicen nuestros clientes
           </motion.h2>

@@ -46,9 +46,15 @@ html {
 }
 
 /* Focus styles */
-*:focus {
+*:focus-visible {
   outline: 2px solid #4773fc;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Selection styles */
