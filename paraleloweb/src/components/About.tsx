@@ -127,12 +127,12 @@ export default function About() {
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
             {[
-              { color: PARALELO_COLORS.cyan, name: 'Innovación' },
-              { color: PARALELO_COLORS.pink, name: 'Creatividad' },
-              { color: PARALELO_COLORS.green, name: 'Sostenibilidad' },
-              { color: PARALELO_COLORS.gold, name: 'Excelencia' },
-              { color: PARALELO_COLORS.blue, name: 'Tecnología' },
-              { color: PARALELO_COLORS.red, name: 'Pasión' },
+              { color: PARALELO_COLORS.cyan, name: 'Innovación', ink: 'text-gray-900' },
+              { color: PARALELO_COLORS.pink, name: 'Creatividad', ink: 'text-gray-900' },
+              { color: PARALELO_COLORS.green, name: 'Sostenibilidad', ink: 'text-white' },
+              { color: PARALELO_COLORS.gold, name: 'Excelencia', ink: 'text-gray-900' },
+              { color: PARALELO_COLORS.blue, name: 'Tecnología', ink: 'text-white' },
+              { color: PARALELO_COLORS.red, name: 'Pasión', ink: 'text-white' },
             ].map((item, idx) => (
               <motion.div
                 key={idx}
@@ -140,14 +140,19 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 + idx * 0.08, type: "spring", stiffness: 200 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.08, y: -4 }}
-                className="text-center"
+                whileHover={{ scale: 1.06, y: -4 }}
+                className={`group relative aspect-square rounded-xl shadow-md overflow-hidden flex items-center justify-center p-3 text-center ${item.ink}`}
+                style={{ backgroundColor: item.color }}
               >
-                <div
-                  className="w-full aspect-square rounded-xl mb-3 shadow-md"
-                  style={{ backgroundColor: item.color }}
-                />
-                <p className="font-semibold text-gray-500">{item.name}</p>
+                {/* Soft sheen for depth */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-black/10 pointer-events-none" />
+                <span className="absolute top-2.5 left-3 text-[11px] font-bold tracking-widest opacity-60">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="relative font-bold uppercase tracking-wide text-[11px] sm:text-xs lg:text-sm leading-tight break-words hyphens-auto transition-transform duration-300 group-hover:-translate-y-0.5">
+                  {item.name}
+                </span>
+                <span className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-current transition-transform duration-500 group-hover:scale-x-100" />
               </motion.div>
             ))}
           </div>
