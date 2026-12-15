@@ -20,16 +20,16 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
     }
   }, []);
 
-  // No hover on touch devices: play the preview while it is mostly on screen.
+  // Videos autoplay in a loop; pause them while off screen to save CPU and battery.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !window.matchMedia('(hover: none)').matches) return;
+    if (!video) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) void video.play().catch(() => {});
         else video.pause();
       },
-      { threshold: 0.6 },
+      { threshold: 0.25 },
     );
     io.observe(video);
     return () => io.disconnect();
@@ -52,14 +52,13 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
       ) : (
         <video
           ref={videoRef}
-          src={`${src}#t=0.1`}
-          preload="metadata"
+          src={src}
+          preload="auto"
+          autoPlay
           aria-label={alt}
           muted
           playsInline
           loop
-          onMouseEnter={(e) => { void e.currentTarget.play().catch(() => {}); }}
-          onMouseLeave={(e) => e.currentTarget.pause()}
           className={`w-full h-full object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           onLoadedData={handleLoad}
         />
@@ -68,9 +67,10 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
   );
 }
 
-// Grid shows a small WebP for images; videos load metadata only (first frame)
-// and play on hover. The full-size file is loaded only in the modal.
-function thumbFor(p: { src: string; mediaType: string }): string {
+// Grid shows a small WebP for images; videos are the compressed files and
+// autoplay muted in a loop. Full-size images are loaded only in the modal.
+function thumbFor(p: { src: string; mediaType: string; thumb?: string }): string {
+  if (p.thumb) return p.thumb;
   if (p.mediaType !== 'image') return p.src;
   const base = p.src.split('/').pop()!.replace(/\.[^.]+$/, '');
   return `portfolio/thumbs/${base}.webp`;
@@ -102,7 +102,10 @@ export default function Portfolio() {
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
 
-  const filteredIds: number[] = useMemo(() => filtered.map((p) => p.id), [filtered]);
+  const filteredIds: number[] = useMemo(
+    () => filtered.filter((p) => !p.href).map((p) => p.id),
+    [filtered],
+  );
   const step = useCallback(
     (dir: 1 | -1) => {
       setSelected((cur) => {
@@ -236,13 +239,13 @@ export default function Portfolio() {
                 exit={{ opacity: 0, transition: { duration: 0.2 } }}
                 transition={{ duration: 0.4, delay: (idx % 6) * 0.05 }}
                 whileHover={{ y: -4 }}
-                role="button"
-                tabIndex={0}
-                aria-label={`Ver proyecto de ${project.category} ${idx + 1}`}
-                className="group relative mb-6 break-inside-avoid rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
-                onClick={(e) => openProject(project.id, e.currentTarget)}
+                {...(project.href
+                  ? {}
+                  : { role: 'button', tabIndex: 0, 'aria-label': `Ver proyecto de ${project.category} ${idx + 1}` })}
+                className="group relative mb-6 break-inside-avoid rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-blue-500"
+                onClick={(e) => { if (!project.href) openProject(project.id, e.currentTarget); }}
                 onKeyDown={(e) => {
-                  if (e.target !== e.currentTarget) return;
+                  if (project.href || e.target !== e.currentTarget) return;
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     openProject(project.id, e.currentTarget);
@@ -252,7 +255,7 @@ export default function Portfolio() {
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
                 <div className="w-full relative overflow-hidden" style={{ aspectRatio: `${project.width} / ${project.height}` }}>
-                  <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={`${project.category} — proyecto ${idx + 1}`} />
+                  <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={project.title ? `Captura de ${project.title}` : `${project.category} — proyecto ${idx + 1}`} />
 
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -266,10 +269,27 @@ export default function Portfolio() {
                       transition={{ duration: 0.3 }}
                       className="text-white font-bold text-lg"
                     >
-                      Ver Proyecto →
+                      {project.href ? 'Visitar sitio ↗' : 'Ver Proyecto →'}
                     </motion.span>
                   </motion.div>
                 </div>
+
+                {project.href && (
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold text-gray-900">
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="after:absolute after:inset-0 focus:outline-none"
+                      >
+                        {project.title}
+                        <span className="sr-only"> (abre en una pestaña nueva)</span>
+                      </a>
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600">{project.description}</p>
+                  </div>
+                )}
 
                 <motion.div
                   initial={{ width: 0 }}

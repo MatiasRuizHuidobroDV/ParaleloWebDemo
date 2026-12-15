@@ -61,7 +61,49 @@ export const SERVICES = [
 ];
 
 
-export const PORTFOLIO_PROJECTS = [
+export interface PortfolioProject {
+  id: number;
+  category: string;
+  mediaType: 'image' | 'video';
+  src: string;
+  width: number;
+  height: number;
+  color: string;
+  /** Web projects: live site (opens in a new tab instead of the media modal). */
+  href?: string;
+  title?: string;
+  description?: string;
+  /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
+  thumb?: string;
+}
+
+export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
+  {
+    id: 30,
+    category: 'Web',
+    mediaType: 'image',
+    src: 'portfolio/Web/hoardforge.webp',
+    thumb: 'portfolio/Web/hoardforge.webp',
+    width: 1000,
+    height: 625,
+    color: PARALELO_COLORS.red,
+    href: 'https://matiasruizhuidobrodv.github.io/demo-market/',
+    title: 'Hoardforge',
+    description: 'Tienda demo de miniaturas, terreno y dados impresos en 3D para juegos de rol. Carrito y selector de idioma EN/ES.',
+  },
+  {
+    id: 31,
+    category: 'Web',
+    mediaType: 'image',
+    src: 'portfolio/Web/hotel-brisa.webp',
+    thumb: 'portfolio/Web/hotel-brisa.webp',
+    width: 1000,
+    height: 625,
+    color: PARALELO_COLORS.gold,
+    href: 'https://matiasruizhuidobrodv.github.io/HotelWebDemo/',
+    title: 'Hotel Brisa',
+    description: 'Sitio de un hotel boutique en Mendoza: habitaciones, comodidades, ubicación, reseñas y reservas.',
+  },
   { id: 1, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', width: 1280, height: 720, color: PARALELO_COLORS.cyan },
   { id: 2, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
   { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
@@ -91,7 +133,7 @@ export const PORTFOLIO_PROJECTS = [
   { id: 27, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-4.mp4', width: 720, height: 1280, color: PARALELO_COLORS.green },
   { id: 28, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
   { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/WandersailCycles.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
-] as const;
+];
 
 export const TESTIMONIALS = [
   {

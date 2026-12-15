@@ -4,6 +4,23 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { PARALELO_COLORS } from '../constants';
 import { assetPath } from '../utils/assetPath';
 
+// Deterministic pseudo-random values so server and client render the same stars.
+function lcg(seed: number) {
+  let a = seed;
+  return () => {
+    a = (a * 1664525 + 1013904223) % 4294967296;
+    return a / 4294967296;
+  };
+}
+const starRand = lcg(42);
+const STARS = Array.from({ length: 70 }, () => ({
+  left: +(starRand() * 100).toFixed(2),
+  top: +(starRand() * 100).toFixed(2),
+  size: starRand() < 0.15 ? 2 : 1,
+  dur: +(4 + starRand() * 5).toFixed(1),
+  delay: +(starRand() * 6).toFixed(1),
+  max: +(0.45 + starRand() * 0.45).toFixed(2),
+}));
 
 export default function Hero() {
   const { scrollY } = useScroll();
@@ -17,25 +34,44 @@ export default function Hero() {
         <div className="absolute inset-0 bg-slate-950/85" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.14),transparent_25%),radial-gradient(circle_at_bottom_right,_rgba(236,72,153,0.16),transparent_30%)] pointer-events-none" />
 
-        {/* CSS-animated floating orbs instead of Framer Motion */}
+        {/* Starfield */}
+        {STARS.map((st, i) => (
+          <span
+            key={i}
+            aria-hidden
+            className="hero-star absolute rounded-full bg-white"
+            style={
+              {
+                left: `${st.left}%`,
+                top: `${st.top}%`,
+                width: st.size,
+                height: st.size,
+                '--star-dur': `${st.dur}s`,
+                '--star-delay': `${st.delay}s`,
+                '--star-max': st.max,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+
         <div
-          className={`absolute top-20 left-10 w-96 h-96 rounded-full opacity-25 blur-3xl `}
+          className={`absolute top-20 left-10 w-96 h-96 rounded-full opacity-25 blur-3xl hero-float-alt`}
           style={{ backgroundColor: PARALELO_COLORS.cyan }}
         />
         <div
-          className={`absolute bottom-20 right-10 w-[500px] h-[500px] rounded-full opacity-6 blur-xl `}
+          className={`absolute bottom-20 right-10 w-[500px] h-[500px] rounded-full opacity-6 blur-xl hero-float`}
           style={{ backgroundColor: PARALELO_COLORS.pink }}
         />
 
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <div
-            className={`w-32 h-32 rounded-full opacity-10 `}
+            className={`w-32 h-32 rounded-full opacity-10 hero-float`}
             style={{ backgroundColor: PARALELO_COLORS.gold }}
           />
         </div>
 
-        <div className="absolute top-32 right-32 w-16 h-16 border-4 opacity-20 rotate-45" style={{ borderColor: PARALELO_COLORS.blue }} />
-        <div className="absolute bottom-32 left-32 w-12 h-12 rounded-full opacity-15" style={{ backgroundColor: PARALELO_COLORS.red }} />
+        <div className="absolute top-32 right-32 w-16 h-16 border-4 opacity-20 rotate-45 hero-float-alt" style={{ borderColor: PARALELO_COLORS.blue }} />
+        <div className="absolute bottom-32 left-32 w-12 h-12 rounded-full opacity-15 hero-float" style={{ backgroundColor: PARALELO_COLORS.red }} />
       </div>
 
       <motion.div
@@ -52,7 +88,7 @@ export default function Hero() {
           <img
             src={assetPath('logo-full.svg')}
             alt="PARALELO"
-            className={`h-16 w-auto `}
+            className="h-24 md:h-32 w-auto"
           />
         </motion.div>
 
