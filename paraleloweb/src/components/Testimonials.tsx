@@ -46,10 +46,10 @@ export default function Testimonials() {
       {/* Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
         <div
-          className={`absolute top-10 left-10 w-20 h-20 border-2 border-blue-300 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-rotate-cw_60s_linear_infinite]' : ''}`}
+          className={`absolute top-10 left-10 w-20 h-20 border-2 border-blue-300 rounded-full `}
         />
         <div
-          className={`absolute bottom-10 right-10 w-16 h-16 border-2 border-purple-300 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-rotate-ccw_45s_linear_infinite]' : ''}`}
+          className={`absolute bottom-10 right-10 w-16 h-16 border-2 border-purple-300 rounded-full `}
         />
       </div>
 
@@ -62,15 +62,14 @@ export default function Testimonials() {
           className="text-center mb-20"
         >
           <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ scale: 1 }}
             transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
             <div className="px-6 py-3 rounded-full bg-gradient-to-r from-yellow-100 to-orange-100 border border-gray-200">
-              <span className="text-2xl">💬</span>
-              <span className="ml-2 font-semibold text-gray-700">Testimonios</span>
+              <span className="font-semibold text-gray-700">Testimonios</span>
             </div>
           </motion.div>
 
@@ -100,9 +99,9 @@ export default function Testimonials() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, x: 100, rotateY: 15 }}
-              animate={{ opacity: 1, x: 0, rotateY: 0 }}
-              exit={{ opacity: 0, x: -100, rotateY: -15 }}
+              initial={{ opacity: 0, x: 100 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -100 }}
               transition={{
                 duration: 0.6,
                 type: "spring",
@@ -116,16 +115,16 @@ export default function Testimonials() {
             >
               {/* Background decorative elements - CSS animated */}
               <div
-                className={`absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-pulse-1_4s_ease-in-out_infinite]' : 'opacity-10'}`}
+                className={`absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full opacity-10`}
               />
               <div
-                className={`absolute bottom-8 left-8 w-12 h-12 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full ${!prefersReducedMotion ? 'animate-[testimonial-pulse-2_3s_ease-in-out_infinite]' : 'opacity-10'}`}
+                className={`absolute bottom-8 left-8 w-12 h-12 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-10`}
               />
 
               {/* Quote marks */}
               <motion.div
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.3, type: "spring" }}
                 className="text-6xl text-gray-200 mb-6"
               >

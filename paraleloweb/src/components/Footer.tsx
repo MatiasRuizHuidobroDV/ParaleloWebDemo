@@ -4,24 +4,12 @@ import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin } from 'lucide-react';
 import { PARALELO_COLORS } from '../constants';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { seededRandom } from '../utils/seededRandom';
 import { assetPath } from '../utils/assetPath';
 
-const rand = seededRandom(202);
-
-const footerParticles = [...Array(15)].map(() => ({
-  left: rand() * 100,
-  top: rand() * 100,
-  delay: rand() * 5,
-  dx: rand() * 200 - 100,
-  dy: rand() * 200 - 100,
-}));
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -39,28 +27,11 @@ export default function Footer() {
       {/* Animated Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-10">
         <div
-          className={`absolute top-20 left-20 w-32 h-32 border-2 border-white/20 rounded-full ${!prefersReducedMotion ? 'animate-[footer-float-ring_20s_ease-in-out_infinite]' : ''}`}
+          className={`absolute top-20 left-20 w-32 h-32 border-2 border-white/20 rounded-full `}
         />
         <div
-          className={`absolute bottom-20 right-20 w-24 h-24 border-2 border-white/20 rounded-full ${!prefersReducedMotion ? 'animate-[footer-float-ring-alt_25s_ease-in-out_infinite]' : ''}`}
+          className={`absolute bottom-20 right-20 w-24 h-24 border-2 border-white/20 rounded-full `}
         />
-        {/* Floating particles - CSS animated */}
-        {!prefersReducedMotion && footerParticles.map((p, i) => {
-          const style: React.CSSProperties & Record<string, string> = {
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            animationDelay: `${p.delay}s`,
-            '--dx': `${p.dx}px`,
-            '--dy': `${p.dy}px`,
-          };
-          return (
-            <div
-              key={i}
-              className="absolute w-1 h-1 bg-white/30 rounded-full animate-[footer-particle_8s_ease-in-out_infinite]"
-              style={style}
-            />
-          );
-        })}
       </div>
 
       {/* CTA Section */}
@@ -74,15 +45,14 @@ export default function Footer() {
             className="text-center space-y-12"
           >
             <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              whileInView={{ scale: 1, rotate: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ scale: 1 }}
               transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
               viewport={{ once: true }}
               className="inline-block"
             >
               <div className="px-8 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-                <span className="text-3xl">🚀</span>
-                <span className="ml-3 font-bold text-xl">¿Listos para comenzar?</span>
+                <span className="font-bold text-xl">¿Listos para comenzar?</span>
               </div>
             </motion.div>
 
@@ -103,11 +73,6 @@ export default function Footer() {
               className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed"
             >
               Contacta con nuestro equipo y hagamos realidad tu próximo proyecto.
-              <span
-                className={`inline-block ml-2 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
-              >
-                ✨
-              </span>
             </motion.p>
 
             {/* Contact Form */}
@@ -153,7 +118,7 @@ export default function Footer() {
                   exit={{ opacity: 0, scale: 0.8, y: -20 }}
                   className="bg-green-500/20 border border-green-400/50 rounded-2xl p-6 backdrop-blur-sm"
                 >
-                  <p className={`text-green-300 font-semibold text-lg ${!prefersReducedMotion ? 'animate-[footer-pulse_0.5s_ease-in-out_infinite]' : ''}`}>
+                  <p className={`text-green-300 font-semibold text-lg `}>
                     Abriendo tu aplicación de correo… Si no se abre, escribinos a info@paralelo.ar
                   </p>
                 </motion.div>
@@ -185,11 +150,6 @@ export default function Footer() {
             </motion.div>
             <p className="text-gray-400 leading-relaxed">
               Diseño multimedia que vive en mundos paralelos.
-              <span
-                className={`inline-block ml-1 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
-              >
-                🌌
-              </span>
             </p>
           </motion.div>
 
@@ -311,7 +271,6 @@ export default function Footer() {
                 viewport={{ once: true }}
                 whileHover={{
                   scale: 1.2,
-                  rotate: 5,
                   boxShadow: `0 10px 30px ${social.color}40`
                 }}
                 whileTap={{ scale: 0.9 }}
@@ -338,11 +297,6 @@ export default function Footer() {
             className="hover:text-gray-400 transition-colors"
           >
             © {new Date().getFullYear()} PARALELO. Todos los derechos reservados.
-            <span
-              className={`inline-block ml-2 ${!prefersReducedMotion ? 'animate-[footer-pulse_2s_ease-in-out_infinite]' : ''}`}
-            >
-              ✨
-            </span>
           </motion.p>
         </motion.div>
       </div>

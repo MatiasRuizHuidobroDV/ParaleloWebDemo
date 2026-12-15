@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { SERVICES } from '../constants';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   Palette,
   Code,
@@ -22,35 +21,12 @@ const iconMap: { [key: string]: React.ComponentType<{ size: number; className?: 
   Layers,
 };
 
-const servicesBgParticles = SERVICES.map((service) => ({
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  delay: Math.random() * 5,
-  color: service.color,
-}));
 
 export default function Services() {
   const ref = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="servicios" ref={ref} className="py-32 px-4 relative overflow-hidden">
-      {/* Background Elements - CSS animated particles */}
-      <div className="absolute inset-0 opacity-3">
-        {servicesBgParticles.map((p, idx) => (
-          <div
-            key={idx}
-            className={`absolute w-2 h-2 rounded-full opacity-20 ${!prefersReducedMotion ? (idx % 2 === 0 ? 'animate-[services-particle_15s_ease-in-out_infinite]' : 'animate-[services-particle-alt_18s_ease-in-out_infinite]') : ''}`}
-            style={{
-              backgroundColor: p.color,
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              animationDelay: `${p.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header - clip-path reveal */}
         <motion.div
@@ -61,15 +37,14 @@ export default function Services() {
           className="text-center mb-20"
         >
           <motion.div
-            initial={{ scale: 0, rotate: -180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ scale: 1 }}
             transition={{ duration: 0.8, type: "spring", stiffness: 250, damping: 15 }}
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
             <div className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-100 to-purple-100 border border-gray-200">
-              <span className="text-2xl">🎯</span>
-              <span className="ml-2 font-semibold text-gray-700">Nuestros Servicios</span>
+              <span className="font-semibold text-gray-700">Nuestros Servicios</span>
             </div>
           </motion.div>
 
@@ -113,7 +88,6 @@ export default function Services() {
                 whileHover={{
                   y: -15,
                   scale: 1.05,
-                  rotateY: 5,
                   boxShadow: `0 25px 50px rgba(0,0,0,0.15)`
                 }}
                 className="group relative p-8 rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 overflow-hidden"
@@ -124,14 +98,8 @@ export default function Services() {
                   style={{ background: `linear-gradient(135deg, ${service.color}, transparent)` }}
                 />
 
-                {/* Floating particles per card - CSS animated */}
-                <div
-                  className={`absolute top-4 right-4 w-2 h-2 rounded-full ${!prefersReducedMotion ? 'animate-[services-dot_3s_ease-in-out_infinite]' : 'opacity-30'}`}
-                  style={{ backgroundColor: service.color, animationDelay: `${idx * 0.5}s` }}
-                />
-
                 <motion.div
-                  whileHover={{ scale: 1.2, rotate: 10 }}
+                  whileHover={{ scale: 1.2 }}
                   transition={{ type: "spring", stiffness: 400 }}
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:shadow-xl transition-all duration-300"
                   style={{ backgroundColor: service.color }}

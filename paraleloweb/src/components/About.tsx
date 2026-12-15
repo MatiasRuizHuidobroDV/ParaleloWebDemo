@@ -3,11 +3,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { PARALELO_COLORS } from '../constants';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { Lightbulb, Cpu, BarChart3 } from 'lucide-react';
 
 export default function About() {
   const ref = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const bgY = useTransform(scrollYProgress, [0, 1], [0, -80]);
 
@@ -16,11 +15,11 @@ export default function About() {
       {/* Background decorative elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
         <div
-          className={`absolute top-20 left-20 w-32 h-32 border-2 rounded-full ${!prefersReducedMotion ? 'animate-[about-rotate-cw_50s_linear_infinite]' : ''}`}
+          className={`absolute top-20 left-20 w-32 h-32 border-2 rounded-full `}
           style={{ borderColor: PARALELO_COLORS.cyan }}
         />
         <div
-          className={`absolute bottom-20 right-20 w-24 h-24 border-2 rounded-full ${!prefersReducedMotion ? 'animate-[about-rotate-ccw_40s_linear_infinite]' : ''}`}
+          className={`absolute bottom-20 right-20 w-24 h-24 border-2 rounded-full `}
           style={{ borderColor: PARALELO_COLORS.pink }}
         />
       </div>
@@ -44,15 +43,14 @@ export default function About() {
           className="text-center mb-20"
         >
           <motion.div
-            initial={{ scale: 0 }}
+            initial={{ opacity: 0 }}
             whileInView={{ scale: 1 }}
             transition={{ duration: 0.6, type: "spring", stiffness: 150, damping: 12 }}
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
             <div className="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-100 to-pink-100 border border-gray-200">
-              <span className="text-2xl">🌌</span>
-              <span className="ml-2 font-semibold text-gray-700">Nuestro Universo</span>
+              <span className="font-semibold text-gray-700">Nuestro Universo</span>
             </div>
           </motion.div>
 
@@ -74,7 +72,7 @@ export default function About() {
           >
             Somos una agencia multimedia argentina que trabaja en múltiples
             <span
-              className={`font-bold mx-2 ${!prefersReducedMotion ? 'animate-[about-color-cycle_4s_ease-in-out_infinite]' : 'text-cyan-500'}`}
+              className={`font-bold mx-2 text-cyan-500`}
             >
               disciplinas simultáneamente
             </span>
@@ -89,34 +87,34 @@ export default function About() {
               title: 'Creatividad',
               description: 'Ideas originales que rompen esquemas y captan atención.',
               color: PARALELO_COLORS.cyan,
-              icon: '🎨',
+              icon: Lightbulb,
               direction: -30,
             },
             {
               title: 'Tecnología',
               description: 'Soluciones digitales modernas y robustas.',
               color: PARALELO_COLORS.pink,
-              icon: '⚡',
+              icon: Cpu,
               direction: 0,
             },
             {
               title: 'Estrategia',
               description: 'Decisiones fundamentadas en datos y análisis.',
               color: PARALELO_COLORS.blue,
-              icon: '📊',
+              icon: BarChart3,
               direction: 30,
             },
           ].map((item, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, x: item.direction, rotateZ: idx === 1 ? 0 : (idx === 0 ? -3 : 3) }}
-              whileInView={{ opacity: 1, x: 0, rotateZ: 0 }}
+              initial={{ opacity: 0, x: item.direction }}
+              whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: idx * 0.2, type: "spring", stiffness: 120, damping: 14 }}
               viewport={{ once: true }}
               whileHover={{ y: -8, scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.08)' }}
               className="p-8 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow"
             >
-              <div className="text-4xl mb-4">{item.icon}</div>
+              <item.icon size={36} className="mb-4" style={{ color: item.color }} />
               <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
               <p className="text-gray-600">{item.description}</p>
               <div

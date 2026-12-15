@@ -4,7 +4,6 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { seededRandom } from '../utils/seededRandom';
 import { assetPath } from '../utils/assetPath';
 
 function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
@@ -50,13 +49,6 @@ function thumbFor(p: { src: string; mediaType: string }): string {
   return `portfolio/thumbs/${base}.webp`;
 }
 
-const rand = seededRandom(303);
-const portfolioBgDots = PORTFOLIO_PROJECTS.map((project) => ({
-  left: rand() * 100,
-  top: rand() * 100,
-  delay: rand() * 2,
-  color: project.color,
-}));
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
@@ -119,21 +111,6 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio" className="py-32 px-4 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        {portfolioBgDots.map((dot, idx) => (
-          <div
-            key={idx}
-            className={`absolute w-4 h-4 rounded-full ${!prefersReducedMotion ? 'animate-[portfolio-dot_4s_ease-in-out_infinite]' : 'opacity-30'}`}
-            style={{
-              backgroundColor: dot.color,
-              left: `${dot.left}%`,
-              top: `${dot.top}%`,
-              animationDelay: `${dot.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -143,15 +120,14 @@ export default function Portfolio() {
           className="text-center mb-20"
         >
           <motion.div
-            initial={{ scale: 0, rotate: 180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ scale: 1 }}
             transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
             viewport={{ once: true }}
             className="inline-block mb-6"
           >
             <div className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border border-gray-200">
-              <span className="text-2xl">🚀</span>
-              <span className="ml-2 font-semibold text-gray-700">Nuestro Portfolio</span>
+              <span className="font-semibold text-gray-700">Nuestro Portfolio</span>
             </div>
           </motion.div>
           <motion.h2
@@ -208,9 +184,9 @@ export default function Portfolio() {
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.8, rotateY: -15 }}
-                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                exit={{ opacity: 0, scale: 0.8, rotateY: 15, transition: { duration: 0.3 } }}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
                 transition={{
                   duration: 0.6,
                   delay: idx * 0.1,
@@ -221,7 +197,6 @@ export default function Portfolio() {
                 whileHover={{
                   y: -20,
                   scale: 1.03,
-                  rotateY: 5,
                   boxShadow: '0 25px 50px rgba(0,0,0,0.2)'
                 }}
                 role="button"
