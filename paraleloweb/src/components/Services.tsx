@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
-import { SERVICES, PARALELO_COLORS } from '../constants';
+import { SERVICES, PARALELO_COLORS, PORTFOLIO_FILTER_EVENT } from '../constants';
 import {
   Palette,
   Code,
@@ -73,8 +73,13 @@ export default function Services() {
           {SERVICES.map((service, idx) => {
             const IconComponent = iconMap[service.icon] || Palette;
             return (
-              <motion.div
+              <motion.a
                 key={service.id}
+                href="#portfolio"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent(PORTFOLIO_FILTER_EVENT, { detail: service.category }))
+                }
+                aria-label={`${service.title}: ver proyectos de ${service.category}`}
                 initial={{ opacity: 0, y: 50, rotateX: -15 }}
                 whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{
@@ -90,7 +95,7 @@ export default function Services() {
                   scale: 1.05,
                   boxShadow: `0 25px 50px rgba(0,0,0,0.15)`
                 }}
-                className="group relative p-8 rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 overflow-hidden"
+                className="group block relative p-8 rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100 overflow-hidden"
               >
                 {/* Background gradient on hover */}
                 <div
@@ -139,7 +144,7 @@ export default function Services() {
                   className="absolute inset-0 rounded-3xl border-2 pointer-events-none"
                   style={{ borderColor: service.color }}
                 />
-              </motion.div>
+              </motion.a>
             );
           })}
         </div>

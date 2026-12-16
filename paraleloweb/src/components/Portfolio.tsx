@@ -3,7 +3,7 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PORTFOLIO_PROJECTS } from '../constants';
+import { PORTFOLIO_PROJECTS, PORTFOLIO_FILTER_EVENT } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { assetPath } from '../utils/assetPath';
 
@@ -67,6 +67,56 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
   );
 }
 
+// Full-size media in the modal, with a spinner until it can be shown.
+function ModalMedia({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement>(null);
+  const mediaClass = `max-h-[70vh] transition-opacity duration-300 ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`;
+
+  // A cached image can be complete before its load handler is attached.
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) setStatus('ready');
+  }, []);
+
+  return (
+    <div className="relative w-full min-h-[50vh] flex items-center justify-center">
+      {status === 'loading' && (
+        <div role="status" className="absolute inset-0 flex items-center justify-center">
+          <span className="w-12 h-12 rounded-full border-4 border-white/20 border-t-white animate-spin" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      )}
+      {status === 'error' && (
+        <p role="alert" className="absolute inset-0 flex items-center justify-center text-white">
+          No se pudo cargar el archivo.
+        </p>
+      )}
+      {type === 'image' ? (
+        <img
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          onLoad={() => setStatus('ready')}
+          onError={() => setStatus('error')}
+          className={`${mediaClass} w-auto object-contain`}
+        />
+      ) : (
+        <video
+          src={src}
+          controls
+          autoPlay
+          muted
+          playsInline
+          aria-label={alt}
+          onLoadedData={() => setStatus('ready')}
+          onError={() => setStatus('error')}
+          className={`${mediaClass} w-full`}
+        />
+      )}
+    </div>
+  );
+}
+
 // Grid shows a small WebP for images; videos are the compressed files and
 // autoplay muted in a loop. Full-size images are loaded only in the modal.
 function thumbFor(p: { src: string; mediaType: string; thumb?: string }): string {
@@ -88,6 +138,16 @@ export default function Portfolio() {
   const assetSrc = assetPath;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  // Service cards pick a filter before scrolling here.
+  useEffect(() => {
+    const onFilter = (e: Event) => {
+      setFilter((e as CustomEvent<string>).detail);
+      setVisibleCount(6);
+    };
+    window.addEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
+  }, []);
 
   const categories = [
     'Todos',
@@ -380,11 +440,13 @@ export default function Portfolio() {
                   >
                     <ChevronRight size={20} />
                   </button>
-                  {selectedProject.mediaType === 'image' ? (
-                    <img src={assetSrc(selectedProject.src)} alt={`${selectedProject.category} — proyecto ampliado`} className="max-h-[70vh] w-auto object-contain" />
-                  ) : (
-                    <video key={selectedProject.id} src={assetSrc(selectedProject.src)} controls autoPlay muted playsInline className="max-h-[70vh] w-full" />
-                  )}
+                  {/* Keyed so each project starts in the loading state. */}
+                  <ModalMedia
+                    key={selectedProject.id}
+                    src={assetSrc(selectedProject.src)}
+                    type={selectedProject.mediaType}
+                    alt={`${selectedProject.category} — proyecto ampliado`}
+                  />
                 </div>
               </motion.div>
             </motion.div>

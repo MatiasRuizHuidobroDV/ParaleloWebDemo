@@ -15,6 +15,9 @@ export const NAVIGATION_ITEMS = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
+// `category` is the portfolio filter each service card opens.
+export const PORTFOLIO_FILTER_EVENT = 'portfolio:filter';
+
 export const SERVICES = [
   {
     id: 1,
@@ -22,6 +25,7 @@ export const SERVICES = [
     description: 'Creamos identidades visuales impactantes que transmiten tu esencia de marca.',
     color: PARALELO_COLORS.cyan,
     icon: 'Palette',
+    category: 'Gráfico',
   },
   {
     id: 2,
@@ -29,6 +33,7 @@ export const SERVICES = [
     description: 'Experiencias digitales modernas, responsivas e intuitivas.',
     color: PARALELO_COLORS.pink,
     icon: 'Code',
+    category: 'Web',
   },
   {
     id: 3,
@@ -36,6 +41,7 @@ export const SERVICES = [
     description: 'Videos, animaciones y contenido multimedia de alta calidad.',
     color: PARALELO_COLORS.green,
     icon: 'Film',
+    category: '3D',
   },
   {
     id: 4,
@@ -43,6 +49,7 @@ export const SERVICES = [
     description: 'Construcción de identidad corporativa integral y coherente.',
     color: PARALELO_COLORS.gold,
     icon: 'Sparkles',
+    category: 'Gráfico',
   },
   {
     id: 5,
@@ -50,6 +57,7 @@ export const SERVICES = [
     description: 'Animaciones cautivadoras que dan vida a tus ideas.',
     color: PARALELO_COLORS.blue,
     icon: 'Zap',
+    category: 'Motion',
   },
   {
     id: 6,
@@ -57,6 +65,7 @@ export const SERVICES = [
     description: 'Interfaces inteligentes que conectan con tu audiencia.',
     color: PARALELO_COLORS.red,
     icon: 'Layers',
+    category: 'Web',
   },
 ];
 
