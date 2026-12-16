@@ -117,6 +117,16 @@ function ModalMedia({ src, type, alt }: { src: string; type: 'image' | 'video'; 
   );
 }
 
+// Fisher-Yates; returns a new array.
+function shuffle<T>(items: readonly T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 // Grid shows a small WebP for images; videos are the compressed files and
 // autoplay muted in a loop. Full-size images are loaded only in the modal.
 function thumbFor(p: { src: string; mediaType: string; thumb?: string }): string {
@@ -136,6 +146,14 @@ export default function Portfolio() {
   const prefersReducedMotion = useReducedMotion();
 
   const assetSrc = assetPath;
+
+  // "Todos" gets a new order on each visit. Shuffled after mount so the
+  // server-rendered HTML and the first client render still match.
+  const [shuffled, setShuffled] = useState(PORTFOLIO_PROJECTS);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setShuffled(shuffle(PORTFOLIO_PROJECTS)));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
@@ -155,8 +173,8 @@ export default function Portfolio() {
   ];
 
   const filtered = useMemo(
-    () => (filter === 'Todos' ? PORTFOLIO_PROJECTS : PORTFOLIO_PROJECTS.filter((p) => p.category === filter)),
-    [filter],
+    () => (filter === 'Todos' ? shuffled : PORTFOLIO_PROJECTS.filter((p) => p.category === filter)),
+    [filter, shuffled],
   );
 
   const visible = filtered.slice(0, visibleCount);

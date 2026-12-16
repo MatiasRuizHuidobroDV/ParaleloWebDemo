@@ -27,7 +27,7 @@ export default function Home() {
         />
         <meta property="og:locale" content="es_AR" />
         <meta name="theme-color" content="#020617" />
-        <link rel="icon" href={assetPath('favicon.ico')} />
+        <link rel="icon" type="image/svg+xml" href={assetPath('logo-icon.svg')} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

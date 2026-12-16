@@ -54,10 +54,10 @@ export default function Header() {
           >
             <Link href="/" className="flex items-center gap-2">
               <motion.img
-                src={assetPath('logo-icon.svg')}
+                src={assetPath('logo-full.svg')}
                 alt="Paralelo"
                 style={prefersReducedMotion ? {} : { scale: logoScale }}
-                className="h-8 w-auto"
+                className="h-10 w-auto"
               />
             </Link>
           </motion.div>

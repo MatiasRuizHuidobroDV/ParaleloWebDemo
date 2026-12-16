@@ -49,7 +49,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white/60 backdrop-blur-sm text-gray-900 relative overflow-hidden border-t border-gray-200">
+    <footer className="bg-[#00adc8]/10 backdrop-blur-sm text-gray-900 relative overflow-hidden border-t border-[#00adc8]/20">
       {/* Animated Background Elements - CSS animated */}
       <div className="absolute inset-0 opacity-40">
         <div
@@ -61,7 +61,7 @@ export default function Footer() {
       </div>
 
       {/* CTA Section */}
-      <section id="contacto" className="py-20 md:py-28 px-4 border-b border-gray-200 relative z-10">
+      <section id="contacto" className="py-20 md:py-28 px-4 border-b border-[#00adc8]/20 relative z-10">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -201,7 +201,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="border-t border-gray-200 pt-6 text-center text-gray-500 text-sm">
+          <div className="border-t border-[#00adc8]/20 pt-6 text-center text-gray-500 text-sm">
             <p>© {new Date().getFullYear()} PARALELO. Todos los derechos reservados.</p>
           </div>
         </motion.div>
