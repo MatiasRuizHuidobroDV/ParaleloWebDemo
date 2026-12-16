@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { NAVIGATION_ITEMS, PARALELO_COLORS } from '../constants';
+import { NAVIGATION_ITEMS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { assetPath } from '../utils/assetPath';
 
@@ -26,12 +26,12 @@ export default function Header() {
   const headerBg = useTransform(
     scrollY,
     [0, 50],
-    ['rgba(2, 6, 23, 0.75)', 'rgba(2, 6, 23, 0.95)']
+    ['rgba(255, 255, 255, 0.75)', 'rgba(255, 255, 255, 0.95)']
   );
   const headerBorder = useTransform(
     scrollY,
     [0, 50],
-    ['rgba(51, 65, 85, 0.3)', 'rgba(51, 65, 85, 0.6)']
+    ['rgba(203, 213, 225, 0.5)', 'rgba(203, 213, 225, 0.9)']
   );
   const logoScale = useTransform(scrollY, [0, 100], [1, 0.85]);
 
@@ -42,7 +42,7 @@ export default function Header() {
           ? {}
           : { height: headerHeight, backgroundColor: headerBg, borderColor: headerBorder }
       }
-      className="fixed top-0 w-full z-50 backdrop-blur-xl border-b text-slate-100"
+      className="fixed top-0 w-full z-50 backdrop-blur-xl border-b text-slate-900"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex justify-between items-center h-full">
@@ -71,29 +71,13 @@ export default function Header() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.05 + 0.2 }}
-                className="text-slate-200 hover:text-white font-medium transition-colors duration-300 relative group"
+                className="text-slate-700 hover:text-slate-900 font-medium transition-colors duration-300 relative group"
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
           </nav>
-
-          {/* CTA Button */}
-          <motion.div
-            className="hidden md:block"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: 0.5 }}
-          >
-            <a
-              href="#contacto"
-              className="px-6 py-2 rounded-lg font-medium text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 inline-block"
-              style={{ backgroundColor: PARALELO_COLORS.blue }}
-            >
-              Contacto
-            </a>
-          </motion.div>
 
           {/* Mobile Menu Button */}
           <motion.button
@@ -120,25 +104,17 @@ export default function Header() {
           transition={{ duration: 0.3, ease: 'easeInOut' }}
           className="md:hidden overflow-hidden"
         >
-          <nav className="pb-4 space-y-2 bg-slate-950/95 rounded-b-3xl px-2">
+          <nav className="pb-4 space-y-2 bg-white/95 rounded-b-3xl px-2">
             {NAVIGATION_ITEMS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="block px-4 py-2 text-slate-200 hover:text-white hover:bg-slate-800 rounded-lg transition-colors duration-200"
+                className="block px-4 py-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors duration-200"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contacto"
-              className="block px-4 py-2 text-white rounded-lg font-medium transition-all duration-200"
-              style={{ backgroundColor: PARALELO_COLORS.blue }}
-              onClick={() => setIsOpen(false)}
-            >
-              Contacto
-            </a>
           </nav>
         </motion.div>
       </div>

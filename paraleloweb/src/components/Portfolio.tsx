@@ -161,7 +161,7 @@ export default function Portfolio() {
     : null;
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 px-4 bg-white relative overflow-hidden">
+    <section id="portfolio" className="py-20 md:py-28 px-4 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}

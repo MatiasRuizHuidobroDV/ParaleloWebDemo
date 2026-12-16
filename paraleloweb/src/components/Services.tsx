@@ -26,7 +26,7 @@ export default function Services() {
   const ref = useRef(null);
 
   return (
-    <section id="servicios" ref={ref} className="py-20 md:py-28 px-4 bg-gray-50 relative overflow-hidden">
+    <section id="servicios" ref={ref} className="py-20 md:py-28 px-4 bg-gray-50/40 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header - clip-path reveal */}
         <motion.div

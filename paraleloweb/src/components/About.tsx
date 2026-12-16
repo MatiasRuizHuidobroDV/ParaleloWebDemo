@@ -9,7 +9,7 @@ export default function About() {
   const ref = useRef(null);
 
   return (
-    <section id="nosotros" ref={ref} className="py-20 md:py-28 px-4 bg-white relative overflow-hidden">
+    <section id="nosotros" ref={ref} className="py-20 md:py-28 px-4 relative overflow-hidden">
       {/* Background decorative elements - CSS animated */}
       <div className="absolute inset-0 opacity-5">
         <div

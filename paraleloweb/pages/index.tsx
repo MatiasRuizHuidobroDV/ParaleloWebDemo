@@ -6,10 +6,12 @@ import About from '../src/components/About';
 import Services from '../src/components/Services';
 import Portfolio from '../src/components/Portfolio';
 import Footer from '../src/components/Footer';
+import PageDecor from '../src/components/PageDecor';
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative overflow-x-clip bg-white">
+      <PageDecor />
       <Head>
         <title>PARALELO | Agencia multimedia — diseño, web y audiovisual</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,7 +50,7 @@ export default function Home() {
         Saltar al contenido
       </a>
       <Header />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <About />
         <Services />
