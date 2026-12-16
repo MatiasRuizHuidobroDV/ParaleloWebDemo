@@ -3,7 +3,8 @@
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PORTFOLIO_PROJECTS, PORTFOLIO_FILTER_EVENT } from '../constants';
+import { PORTFOLIO_PROJECTS, PORTFOLIO_FILTER_EVENT, PARALELO_COLORS } from '../constants';
+import SectionTitle from './SectionTitle';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { assetPath } from '../utils/assetPath';
 
@@ -240,44 +241,14 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio" className="py-20 md:py-28 px-4 relative overflow-hidden">
+      <div className="-mx-4">
+        <SectionTitle word="Portfolio" color={PARALELO_COLORS.blue} />
+      </div>
+
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
-            viewport={{ once: true }}
-            className="inline-block mb-6"
-          >
-            <div className="text-sm uppercase tracking-[0.2em]">
-              <span className="font-semibold text-gray-500">Nuestro Portfolio</span>
-            </div>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
-          >
-            Mundos que Creamos
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
-          >
-            Explora nuestros últimos proyectos y casos de éxito que demuestran cómo conectamos diferentes disciplinas creativas.
-          </motion.p>
-        </motion.div>
+        <p className="text-center text-xl text-gray-600 max-w-3xl mx-auto mt-6 mb-14">
+          Explora nuestros últimos proyectos y casos de éxito que demuestran cómo conectamos diferentes disciplinas creativas.
+        </p>
 
         <motion.div
           initial={{ opacity: 0 }}

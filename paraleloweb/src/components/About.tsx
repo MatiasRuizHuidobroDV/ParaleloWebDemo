@@ -31,27 +31,7 @@ export default function About() {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.6, type: "spring", stiffness: 150, damping: 12 }}
-            viewport={{ once: true }}
-            className="inline-block mb-6"
-          >
-            <div className="text-sm uppercase tracking-[0.2em]">
-              <span className="font-semibold text-gray-500">Nuestro Universo</span>
-            </div>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
-          >
-            ¿Qué es PARALELO?
-          </motion.h2>
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">Nuestro Universo</p>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

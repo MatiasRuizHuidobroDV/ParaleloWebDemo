@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { SERVICES, PARALELO_COLORS, PORTFOLIO_FILTER_EVENT } from '../constants';
+import SectionTitle from './SectionTitle';
 import {
   Palette,
   Code,
@@ -26,48 +27,15 @@ export default function Services() {
   const ref = useRef(null);
 
   return (
-    <section id="servicios" ref={ref} className="py-20 md:py-28 px-4 bg-gray-50/40 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section header - clip-path reveal */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, clipPath: 'inset(0 0 100% 0)' }}
-          whileInView={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0 0)' }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 250, damping: 15 }}
-            viewport={{ once: true }}
-            className="inline-block mb-6"
-          >
-            <div className="text-sm uppercase tracking-[0.2em]">
-              <span className="font-semibold text-gray-500">Nuestros Servicios</span>
-            </div>
-          </motion.div>
+    <section id="servicios" ref={ref} className="py-20 md:py-28 px-4 relative overflow-hidden">
+      <div className="-mx-4">
+        <SectionTitle word="Servicios" color={PARALELO_COLORS.red} />
+      </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
-          >
-            Disciplinas que Conectan
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
-          >
-            Cada servicio es un mundo paralelo que se integra perfectamente
-            con los demás para crear experiencias excepcionales.
-          </motion.p>
-        </motion.div>
+      <div className="max-w-7xl mx-auto relative z-10">
+        <p className="text-center text-xl text-gray-600 max-w-3xl mx-auto mt-6 mb-14">
+          Cada servicio es un mundo paralelo que se integra perfectamente con los demás para crear experiencias excepcionales.
+        </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES.map((service, idx) => {

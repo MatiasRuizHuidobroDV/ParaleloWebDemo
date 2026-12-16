@@ -2,7 +2,8 @@
 
 import { motion, AnimatePresence, PanInfo } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
-import { TESTIMONIALS } from '../constants';
+import { TESTIMONIALS, PARALELO_COLORS } from '../constants';
+import SectionTitle from './SectionTitle';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -37,7 +38,7 @@ export default function Testimonials() {
 
   return (
     <section
-      className="py-20 md:py-28 px-4 bg-gray-50 relative overflow-hidden"
+      className="py-20 md:py-28 px-4 relative overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -53,49 +54,13 @@ export default function Testimonials() {
         />
       </div>
 
+      <div className="-mx-4">
+        <SectionTitle word="Testimonios" color={PARALELO_COLORS.green} />
+      </div>
+
       <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.8, type: "spring", stiffness: 200 }}
-            viewport={{ once: true }}
-            className="inline-block mb-6"
-          >
-            <div className="text-sm uppercase tracking-[0.2em]">
-              <span className="font-semibold text-gray-500">Testimonios</span>
-            </div>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-gray-900"
-          >
-            Lo que dicen nuestros clientes
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
-          >
-            Testimonios reales de empresas que confiaron en nosotros para
-            llevar sus ideas a mundos paralelos.
-          </motion.p>
-        </motion.div>
-
         {/* Main Testimonial Display */}
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative z-20 max-w-xl mx-auto -mt-[7vw] md:-mt-[12vw]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
@@ -111,7 +76,7 @@ export default function Testimonials() {
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.2}
               onDragEnd={handleDragEnd}
-              className="bg-white rounded-3xl shadow-2xl p-12 md:p-16 text-center relative overflow-hidden"
+              className="bg-white rounded-3xl shadow-2xl px-16 py-8 md:py-12 text-center relative overflow-hidden"
             >
               {/* Background decorative elements - CSS animated */}
               <div

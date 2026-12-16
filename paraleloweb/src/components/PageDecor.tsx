@@ -67,8 +67,13 @@ export default function PageDecor() {
           return (
             <div
               key={i}
-              className={`absolute rounded-full blur-3xl ${s.anim}`}
-              style={{ ...base, backgroundColor: s.color }}
+              className={`absolute rounded-full ${s.anim}`}
+              // A gradient instead of a blur filter, which left faint rings.
+              style={{
+                ...base,
+                scale: 1.25,
+                background: `radial-gradient(closest-side, ${s.color}, ${s.color}b3 35%, ${s.color}40 70%, ${s.color}00)`,
+              }}
             />
           );
         }

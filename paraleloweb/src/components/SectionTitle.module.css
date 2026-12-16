@@ -1,0 +1,18 @@
+/* Endless horizontal loop: two identical halves, slid by -50%. */
+.strip {
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: scroll linear infinite;
+}
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
