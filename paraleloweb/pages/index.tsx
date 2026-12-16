@@ -35,7 +35,7 @@ export default function Home() {
               name: 'PARALELO',
               description:
                 'Agencia multimedia argentina: diseño gráfico, web, audiovisual y motion graphics.',
-              email: 'info@paralelo.ar',
+              email: 'somos.paralelo.ar@gmail.com',
               address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
             }),
           }}

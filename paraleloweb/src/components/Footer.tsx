@@ -3,6 +3,26 @@
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin } from 'lucide-react';
+
+// lucide-react has no Instagram brand icon, so draw it inline.
+const Instagram = ({ size = 24, style }: { size?: number; style?: { color?: string } }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={style}
+    aria-hidden="true"
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
 import { PARALELO_COLORS } from '../constants';
 import { assetPath } from '../utils/assetPath';
 
@@ -16,7 +36,7 @@ export default function Footer() {
     if (!email) return;
     const subject = encodeURIComponent('Contacto desde PARALELO');
     const body = encodeURIComponent(`Hola! Quiero que me contacten a este email: ${email}`);
-    window.location.href = `mailto:info@paralelo.ar?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:somos.paralelo.ar@gmail.com?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
     setEmail('');
     setTimeout(() => setIsSubmitted(false), 3000);
@@ -119,7 +139,7 @@ export default function Footer() {
                   className="bg-green-500/20 border border-green-400/50 rounded-2xl p-6 backdrop-blur-sm"
                 >
                   <p className={`text-green-300 font-semibold text-lg `}>
-                    Abriendo tu aplicación de correo… Si no se abre, escribinos a info@paralelo.ar
+                    Abriendo tu aplicación de correo… Si no se abre, escribinos a somos.paralelo.ar@gmail.com
                   </p>
                 </motion.div>
               )}
@@ -231,7 +251,7 @@ export default function Footer() {
                 className="flex items-center gap-4 p-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 hover:border-white/20 transition-all duration-300"
               >
                 <Mail size={20} className="text-blue-400" />
-                <a href="mailto:info@paralelo.ar" className="hover:text-white transition-colors">info@paralelo.ar</a>
+                <a href="mailto:somos.paralelo.ar@gmail.com" className="hover:text-white transition-colors">somos.paralelo.ar@gmail.com</a>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.02 }}
@@ -253,8 +273,9 @@ export default function Footer() {
           className="flex justify-center gap-6 mb-12"
         >
           {[
-            // TODO: add Instagram/LinkedIn entries here once real profile URLs exist.
-            { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'mailto:info@paralelo.ar' },
+            // TODO: add a LinkedIn entry here once the real profile URL exists.
+            { icon: Instagram, label: 'Instagram', color: PARALELO_COLORS.gold, href: 'https://www.instagram.com/somos.paralelo' },
+            { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'mailto:somos.paralelo.ar@gmail.com' },
           ].map((social, idx) => {
             const Icon = social.icon;
             return (
