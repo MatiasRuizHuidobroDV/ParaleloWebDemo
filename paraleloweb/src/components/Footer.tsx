@@ -1,7 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mail, MapPin } from 'lucide-react';
 
 // lucide-react has no Instagram brand icon, so draw it inline.
@@ -30,24 +29,10 @@ import { assetPath } from '../utils/assetPath';
 // TODO: add a LinkedIn entry here once the real profile URL exists.
 const SOCIALS = [
   { icon: Instagram, label: 'Instagram', color: PARALELO_COLORS.gold, href: 'https://www.instagram.com/somos.paralelo' },
-  { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'mailto:somos.paralelo.ar@gmail.com' },
+  { icon: Mail, label: 'Email', color: PARALELO_COLORS.gold, href: 'https://mail.google.com/mail/?view=cm&fs=1&to=somos.paralelo.ar@gmail.com' },
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    const subject = encodeURIComponent('Contacto desde PARALELO');
-    const body = encodeURIComponent(`Hola! Quiero que me contacten a este email: ${email}`);
-    window.location.href = `mailto:somos.paralelo.ar@gmail.com?subject=${subject}&body=${body}`;
-    setIsSubmitted(true);
-    setEmail('');
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
-
   return (
     <footer className="bg-[#00adc8]/10 backdrop-blur-sm text-gray-900 relative overflow-hidden border-t border-[#00adc8]/20">
       {/* Animated Background Elements - CSS animated */}
@@ -101,55 +86,26 @@ export default function Footer() {
               Contacta con nuestro equipo y hagamos realidad tu próximo proyecto.
             </motion.p>
 
-            {/* Contact Form */}
-            <motion.form
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              viewport={{ once: true }}
-              onSubmit={handleSubmit}
-              className="max-w-md mx-auto flex gap-3"
-            >
-              <motion.input
-                whileFocus={{ scale: 1.02, boxShadow: '0 0 20px rgba(71,115,252,0.15)' }}
-                type="email"
-                placeholder="tu@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1 px-6 py-4 rounded-2xl text-gray-900 focus:outline-none focus:ring-2 bg-white backdrop-blur-sm border border-gray-300 placeholder-gray-500 text-lg"
-              />
-              <motion.button
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(71, 115, 252, 0.3)' }}
-                whileTap={{ scale: 0.95 }}
-                type="submit"
-                className="px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-lg"
-                style={{ backgroundColor: PARALELO_COLORS.blue }}
-              >
-                <motion.span
-                  whileHover={{ x: 3 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  Enviar →
-                </motion.span>
-              </motion.button>
-            </motion.form>
-
-            <AnimatePresence>
-              {isSubmitted && (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, y: -20 }}
-                  className="bg-green-100 border border-green-400/60 rounded-2xl p-6 backdrop-blur-sm"
-                >
-                  <p className={`text-green-700 font-semibold text-lg `}>
-                    Abriendo tu aplicación de correo… Si no se abre, escribinos a somos.paralelo.ar@gmail.com
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Social links */}
+            <div className="flex justify-center gap-4">
+              {SOCIALS.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={social.label}
+                    whileHover={{ y: -3, boxShadow: `0 10px 24px ${social.color}40` }}
+                    whileTap={{ scale: 0.92 }}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 rounded-2xl bg-white/80 border border-gray-200 hover:border-gray-300 shadow-sm transition-colors"
+                    aria-label={social.label}
+                  >
+                    <Icon size={26} style={{ color: social.color }} />
+                  </motion.a>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -178,27 +134,9 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <MapPin size={18} className="text-red-500 shrink-0" />
-                <span>Buenos Aires, Argentina</span>
+                <span>Argentina</span>
               </li>
             </ul>
-
-            <div className="flex gap-3">
-              {SOCIALS.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <motion.a
-                    key={social.label}
-                    whileHover={{ y: -3, boxShadow: `0 10px 24px ${social.color}40` }}
-                    whileTap={{ scale: 0.92 }}
-                    href={social.href}
-                    className="p-3 rounded-xl bg-white/80 border border-gray-200 hover:border-gray-300 shadow-sm transition-colors"
-                    aria-label={social.label}
-                  >
-                    <Icon size={20} style={{ color: social.color }} />
-                  </motion.a>
-                );
-              })}
-            </div>
           </div>
 
           <div className="border-t border-[#00adc8]/20 pt-6 text-center text-gray-500 text-sm">
