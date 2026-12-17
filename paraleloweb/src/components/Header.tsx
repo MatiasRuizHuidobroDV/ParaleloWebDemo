@@ -2,16 +2,26 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAVIGATION_ITEMS } from '../constants';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { introHeight, useScrollPastIntro } from '../hooks/useScrollPastIntro';
 import { assetPath } from '../utils/assetPath';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollY } = useScroll();
+  const { scrollY: pageScrollY } = useScroll();
+  const scrollY = useScrollPastIntro();
+
+  // Hidden over the video intro, shown once the hero takes up half the screen.
+  const [isVisible, setIsVisible] = useState(false);
+  useMotionValueEvent(pageScrollY, 'change', (y) => {
+    const visible = y >= introHeight() / 2;
+    setIsVisible(visible);
+    if (!visible) setIsOpen(false);
+  });
 
   useEffect(() => {
     if (!isOpen) return;
@@ -42,7 +52,8 @@ export default function Header() {
           ? {}
           : { height: headerHeight, backgroundColor: headerBg, borderColor: headerBorder }
       }
-      className="fixed top-0 w-full z-50 backdrop-blur-xl border-b text-slate-900"
+      inert={!isVisible}
+      className={`fixed top-0 w-full z-50 backdrop-blur-xl border-b text-slate-900 transition-transform duration-300 motion-reduce:transition-none ${isVisible ? '' : '-translate-y-full'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex justify-between items-center h-full">

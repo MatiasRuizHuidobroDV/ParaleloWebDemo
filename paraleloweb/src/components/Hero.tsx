@@ -1,11 +1,12 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useTransform } from 'framer-motion';
 import { PARALELO_COLORS } from '../constants';
+import { useScrollPastIntro } from '../hooks/useScrollPastIntro';
 import { assetPath } from '../utils/assetPath';
 
 export default function Hero() {
-  const { scrollY } = useScroll();
+  const scrollY = useScrollPastIntro();
   const y1 = useTransform(scrollY, [0, 300], [0, -50]);
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
 
@@ -21,7 +22,8 @@ export default function Hero() {
         {/* Animated Badge */}
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           className="inline-block mb-8"
         >
@@ -35,7 +37,8 @@ export default function Hero() {
         {/* Main Title */}
         <motion.h1
           initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.3 }}
           className="text-6xl md:text-8xl font-bold tracking-tight font-display mb-6 text-slate-900"
         >
@@ -50,7 +53,8 @@ export default function Hero() {
         {/* Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-6 leading-relaxed"
         >
@@ -60,7 +64,8 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7 }}
           className="flex justify-center gap-2 mb-12"
         >
@@ -75,7 +80,8 @@ export default function Hero() {
         {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.7 }}
           className="flex flex-col sm:flex-row gap-6 justify-center mb-16"
         >

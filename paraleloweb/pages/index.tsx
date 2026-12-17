@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { assetPath } from '../src/utils/assetPath';
 import Header from '../src/components/Header';
+import VideoIntro from '../src/components/VideoIntro';
 import Hero from '../src/components/Hero';
 import About from '../src/components/About';
 import Services from '../src/components/Services';
@@ -50,6 +51,7 @@ export default function Home() {
         Saltar al contenido
       </a>
       <Header />
+      <VideoIntro />
       <main id="main" className="relative z-10">
         <Hero />
         <About />

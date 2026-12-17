@@ -8,6 +8,15 @@ export const PARALELO_COLORS = {
   red: '#e7503b',
 };
 
+// Video intro above the hero. TODO: replace the placeholder video with the final one.
+export const INTRO_VIDEO = 'portfolio/Motion/WandersailCycles.mp4';
+// One text per scroll, each split into lines.
+export const INTRO_TEXTS = [
+  { lines: ['Insights', 'estratégicos', 'relevantes'], color: PARALELO_COLORS.red },
+  { lines: ['Creatividad', 'saliente &', 'AI-friendly.'], color: PARALELO_COLORS.red },
+  { lines: ['Para usuarios', 'que quieren', 'ir más lejos.'], color: '#ffffff' },
+];
+
 export const NAVIGATION_ITEMS = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },

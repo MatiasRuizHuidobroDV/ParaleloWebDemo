@@ -1,7 +1,8 @@
 import { PARALELO_COLORS } from '../constants';
 
 // Decorative blotches and shapes that run down the whole page, behind every section.
-// Positions are percentages of the page height so they spread out at any length.
+// It starts below the full-screen video intro.
+// Positions are percentages of that height so they spread out at any length.
 type Shape = {
   kind: 'blob' | 'ring' | 'diamond' | 'dot';
   top: string;
@@ -53,7 +54,7 @@ const SHAPES: Shape[] = [
 
 export default function PageDecor() {
   return (
-    <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div aria-hidden className="absolute inset-x-0 bottom-0 top-[100svh] overflow-hidden pointer-events-none z-0">
       {SHAPES.map((s, i) => {
         const base: React.CSSProperties = {
           top: s.top,
