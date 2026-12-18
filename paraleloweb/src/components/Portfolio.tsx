@@ -211,7 +211,7 @@ export default function Portfolio() {
   ];
 
   const filtered = useMemo(
-    () => (filter === 'Todos' ? shuffled : PORTFOLIO_PROJECTS.filter((p) => p.category === filter)),
+    () => (filter === 'Todos' ? shuffled : PORTFOLIO_PROJECTS.filter((p) => p.category === filter)).filter((p) => !p.hidden),
     [filter, shuffled],
   );
 

@@ -93,6 +93,8 @@ export interface PortfolioProject {
   description?: string;
   /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
   thumb?: string;
+  /** Kept in the repo but never shown on the page. */
+  hidden?: boolean;
   /** Shown first and always visible; the rest sit behind "Ver más". */
   featured?: boolean;
   // 3D videos: where the looped clip starts/ends (seconds), overriding the default.
@@ -169,9 +171,9 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 18, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp4.jpeg', width: 1080, height: 1350, color: PARALELO_COLORS.red },
   { id: 19, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp5.jpeg', width: 1280, height: 1600, color: PARALELO_COLORS.cyan },
   { id: 20, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/trabajo-practico-n1---lopez-micaela.jpg', width: 1401, height: 2000, color: PARALELO_COLORS.pink },
-  { id: 21, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/varelaandrstratamientofinal.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.green },
+  { id: 21, hidden: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/varelaandrstratamientofinal.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.green },
   { id: 23, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/infografa-animada.mp4', width: 1280, height: 698, color: PARALELO_COLORS.blue },
-  { id: 28, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
+  { id: 28, hidden: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
 ];
 
 // TODO: placeholders. Replace with real client quotes (and their permission) before publishing.

@@ -117,29 +117,6 @@ export default function Services() {
           })}
         </div>
 
-        {/* Call to action */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mt-20"
-        >
-          <motion.a
-            href="#portfolio"
-            whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(71, 115, 252, 0.3)' }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-lg"
-            style={{ backgroundColor: PARALELO_COLORS.blue }}
-          >
-            <motion.span
-              whileHover={{ x: 5 }}
-              transition={{ type: "spring", stiffness: 400 }}
-            >
-              Ver Nuestro Trabajo Completo →
-            </motion.span>
-          </motion.a>
-        </motion.div>
       </div>
     </section>
   );
