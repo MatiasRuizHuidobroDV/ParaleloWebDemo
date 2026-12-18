@@ -160,7 +160,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
   { id: 4, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
   { id: 5, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
-  { id: 6, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
+  { id: 6, hidden: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
   { id: 7, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/afiche-final.jpg', width: 1080, height: 1350, color: PARALELO_COLORS.cyan },
   { id: 9, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/los-increibles-poster.jpg', width: 596, height: 843, color: PARALELO_COLORS.green },
   { id: 10, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/lpez-micaela---copia.jpg', width: 2000, height: 2000, color: PARALELO_COLORS.gold },
@@ -172,7 +172,7 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 19, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp5.jpeg', width: 1280, height: 1600, color: PARALELO_COLORS.cyan },
   { id: 20, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/trabajo-practico-n1---lopez-micaela.jpg', width: 1401, height: 2000, color: PARALELO_COLORS.pink },
   { id: 21, hidden: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/varelaandrstratamientofinal.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.green },
-  { id: 23, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/infografa-animada.mp4', width: 1280, height: 698, color: PARALELO_COLORS.blue },
+  { id: 23, hidden: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/infografa-animada.mp4', width: 1280, height: 698, color: PARALELO_COLORS.blue },
   { id: 28, hidden: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
 ];
 
