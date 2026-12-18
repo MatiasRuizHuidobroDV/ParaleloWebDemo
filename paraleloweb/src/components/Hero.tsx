@@ -56,26 +56,11 @@ export default function Hero() {
           viewport={{ once: true }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-6 leading-relaxed"
+          className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-12 leading-relaxed"
         >
           Integramos diseño gráfico, web, audiovisual y experiencia digital en
           una sola agencia multimedia argentina.
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          viewport={{ once: true }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="flex justify-center gap-2 mb-12"
-        >
-          <span className={`text-sm uppercase tracking-[0.35em] text-cyan-700 font-alt `}>
-            Creatividad con movimiento
-          </span>
-          <span className={`text-sm uppercase tracking-[0.35em] text-pink-600 font-alt `}>
-            Estrategia digital
-          </span>
-        </motion.div>
 
         {/* CTA Buttons */}
         <motion.div
