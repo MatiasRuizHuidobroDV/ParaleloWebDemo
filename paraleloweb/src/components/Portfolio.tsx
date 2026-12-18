@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PORTFOLIO_PROJECTS, PORTFOLIO_FILTER_EVENT, PARALELO_COLORS } from '../constants';
@@ -230,7 +231,7 @@ export default function Portfolio() {
 
   // Arrows in the modal only step through the works on screen.
   const filteredIds: number[] = useMemo(
-    () => visible.filter((p) => !p.href).map((p) => p.id),
+    () => visible.filter((p) => !p.href && !p.page).map((p) => p.id),
     [visible],
   );
   const step = useCallback(
@@ -328,7 +329,10 @@ export default function Portfolio() {
 
         <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {visible.map((project, idx) => (
+            {visible.map((project, idx) => {
+              // Linked cards (live site or case page) skip the media modal.
+              const linked = !!(project.href || project.page);
+              return (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 16 }}
@@ -336,13 +340,13 @@ export default function Portfolio() {
                 exit={{ opacity: 0, transition: { duration: 0.2 } }}
                 transition={{ duration: 0.4, delay: (idx % 6) * 0.05 }}
                 whileHover={{ y: -4 }}
-                {...(project.href
+                {...(linked
                   ? {}
                   : { role: 'button', tabIndex: 0, 'aria-label': `Ver proyecto de ${project.category} ${idx + 1}` })}
                 className="group relative flex flex-col h-full rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500 has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-blue-500"
-                onClick={(e) => { if (!project.href) openProject(project.id, e.currentTarget); }}
+                onClick={(e) => { if (!linked) openProject(project.id, e.currentTarget); }}
                 onKeyDown={(e) => {
-                  if (project.href || e.target !== e.currentTarget) return;
+                  if (linked || e.target !== e.currentTarget) return;
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     openProject(project.id, e.currentTarget);
@@ -366,14 +370,26 @@ export default function Portfolio() {
                       transition={{ duration: 0.3 }}
                       className="text-white font-bold text-lg"
                     >
-                      {project.href ? 'Visitar sitio ↗' : 'Ver Proyecto →'}
+                      {project.href ? 'Visitar sitio ↗' : project.page ? 'Ver caso →' : 'Ver Proyecto →'}
                     </motion.span>
                   </motion.div>
                 </div>
 
                 {/* Same caption height on every card keeps each grid row aligned. */}
                 <div className="h-32 p-5 flex flex-col justify-center">
-                  {project.href ? (
+                  {project.page ? (
+                    <>
+                      <span className="text-xs font-bold uppercase tracking-wider" style={{ color: project.color }}>
+                        {project.category}
+                      </span>
+                      <h3 className="text-lg font-bold text-gray-900">
+                        <Link href={project.page} className="after:absolute after:inset-0 focus:outline-none">
+                          {project.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-0.5 text-sm text-gray-600 line-clamp-2">{project.description}</p>
+                    </>
+                  ) : project.href ? (
                     <>
                       <h3 className="text-lg font-bold text-gray-900">
                         <a
@@ -404,7 +420,8 @@ export default function Portfolio() {
                   style={{ backgroundColor: project.color }}
                 />
               </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
 
           {/* "Ver más" takes the last grid cell, so it follows the final card. */}

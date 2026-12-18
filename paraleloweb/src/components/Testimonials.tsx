@@ -46,7 +46,9 @@ function Card({ testimonial, index }: { testimonial: Testimonial; index: number 
       </div>
       <figcaption className="relative mt-8">
         <span className="block text-sm font-bold uppercase tracking-[0.2em]">{testimonial.name}</span>
-        <span className="mt-1 block font-display text-2xl">{testimonial.company}</span>
+        {testimonial.company && (
+          <span className="mt-1 block font-display text-2xl">{testimonial.company}</span>
+        )}
       </figcaption>
     </figure>
   );

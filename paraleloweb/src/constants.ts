@@ -58,7 +58,7 @@ export const SERVICES = [
     description: 'Construcción de identidad corporativa integral y coherente.',
     color: PARALELO_COLORS.gold,
     icon: 'Sparkles',
-    category: 'Gráfico',
+    category: 'Branding',
   },
   {
     id: 5,
@@ -89,6 +89,8 @@ export interface PortfolioProject {
   color: string;
   /** Web projects: live site (opens in a new tab instead of the media modal). */
   href?: string;
+  /** Branding projects: case page on this site, e.g. /branding/boxter. */
+  page?: string;
   title?: string;
   description?: string;
   /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
@@ -103,6 +105,36 @@ export interface PortfolioProject {
 }
 
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
+  // Branding: each card opens its own case page (see src/branding.ts).
+  {
+    id: 201,
+    featured: true,
+    category: 'Branding',
+    mediaType: 'image',
+    src: 'portfolio/branding/boxter/post-logo.webp',
+    thumb: 'portfolio/branding/boxter/post-logo-sm.webp',
+    width: 1182,
+    height: 1182,
+    color: '#C95103',
+    page: '/branding/boxter',
+    title: 'Boxter',
+    description: 'Identidad visual para un espacio de fisioterapia veterinaria: logo, isotipo, redes y manual de marca.',
+  },
+  {
+    id: 202,
+    featured: true,
+    category: 'Branding',
+    mediaType: 'image',
+    src: 'portfolio/branding/modo-zen/cartel.webp',
+    thumb: 'portfolio/branding/modo-zen/cartel-sm.webp',
+    width: 2000,
+    height: 1333,
+    color: '#4A5A43',
+    page: '/branding/modo-zen',
+    title: 'Modo Zen',
+    description: 'Marca de formas orgánicas y tonos tierra: logo, sellos, etiquetas, packaging y manual de marca.',
+  },
+
   // Selección: featured works, always shown first.
   { id: 101, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de IlustracionDigitalTP2-AndrésVarela_Mesa de trabajo 1.jpg', thumb: 'portfolio/thumbs/seleccion-1.webp', width: 3508, height: 2481, color: PARALELO_COLORS.cyan },
   { id: 102, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de PSD FINAL POSTER ABAD PIEIGA 2.jpg', thumb: 'portfolio/thumbs/seleccion-2.webp', width: 1080, height: 1350, color: PARALELO_COLORS.pink },
@@ -115,6 +147,10 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 109, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/papas crunch.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
   { id: 110, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/video 360 muñequito loop.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
   { id: 111, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/video 4.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
+  { id: 112, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/Carrito.mp4', width: 1920, height: 1080, color: PARALELO_COLORS.blue },
+  { id: 113, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/Cañon3.mp4', width: 1920, height: 1080, color: PARALELO_COLORS.pink },
+  { id: 114, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/Moto.mp4', width: 1920, height: 1080, color: PARALELO_COLORS.red },
+  { id: 115, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/Piano.mp4', width: 1920, height: 1080, color: PARALELO_COLORS.cyan },
 
   {
     id: 32,
@@ -155,11 +191,11 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Hotel Brisa',
     description: 'Sitio de un hotel boutique en Mendoza: habitaciones, comodidades, ubicación, reseñas y reservas.',
   },
-  { id: 1, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.cyan },
-  { id: 2, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
+  { id: 1, hidden: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.cyan },
+  { id: 2, hidden: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
   { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
-  { id: 4, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
-  { id: 5, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
+  { id: 4, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/Robotio.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
+  { id: 5, hidden: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
   { id: 6, hidden: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
   { id: 7, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/afiche-final.jpg', width: 1080, height: 1350, color: PARALELO_COLORS.cyan },
   { id: 9, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/los-increibles-poster.jpg', width: 596, height: 843, color: PARALELO_COLORS.green },
@@ -176,42 +212,30 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 28, hidden: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
 ];
 
-// TODO: placeholders. Replace with real client quotes (and their permission) before publishing.
+// Client quotes. `company` is optional and is hidden on the card when empty.
 export const TESTIMONIALS = [
   {
     id: 1,
-    name: 'Nombre Apellido',
-    company: 'Empresa 1',
-    text: 'Acá va el testimonio de un cliente sobre cómo fue trabajar con PARALELO y qué cambió en su marca.',
+    name: "Victoria D'Arezzo",
+    company: '',
+    text: 'Paralelo transformó por completo la forma en que presentamos nuestros productos. Su manejo del motion graphics y el diseño sonoro le dio a nuestra marca un nivel de profesionalismo que superó cualquier expectativa.',
   },
   {
     id: 2,
-    name: 'Nombre Apellido',
-    company: 'Empresa 2',
-    text: 'Acá va una opinión corta y directa.',
+    name: 'Santiago Nicolas Martinez',
+    company: '',
+    text: 'Trabajar con ellos fue sumamente ágil. Entendieron nuestra visión desde el primer boceto y lograron crear una experiencia interactiva que retiene a los usuarios el doble de tiempo que nuestra web anterior.',
   },
   {
     id: 3,
-    name: 'Nombre Apellido',
-    company: 'Empresa 3',
-    text: 'Acá va un testimonio más largo: qué necesitaba el cliente, cómo fue el proceso, qué le entregamos y qué resultados vio después del lanzamiento.',
+    name: 'Carolina Zahnd',
+    company: '',
+    text: 'Necesitábamos un impacto visual fuerte para nuestra conferencia anual y el equipo de Paralelo se lució. La sincronización entre las visuales en pantalla gigante y la identidad gráfica del evento dejó a todos los asistentes fascinados.',
   },
   {
     id: 4,
-    name: 'Nombre Apellido',
-    company: 'Empresa 4',
-    text: 'Acá va lo que el cliente destaca de la comunicación y de los tiempos de entrega.',
-  },
-  {
-    id: 5,
-    name: 'Nombre Apellido',
-    company: 'Empresa 5',
-    text: 'Acá va un testimonio sobre un proyecto web o audiovisual en particular.',
-  },
-  {
-    id: 6,
-    name: 'Nombre Apellido',
-    company: 'Empresa 6',
-    text: 'Acá va la recomendación del cliente para quien esté pensando en trabajar con nosotros.',
+    name: 'Tomás Malbran',
+    company: '',
+    text: 'Lograron traducir conceptos técnicos muy complejos en una serie de videos explicativos dinámicos y claros. Hoy son nuestra herramienta principal de ventas.',
   },
 ];
