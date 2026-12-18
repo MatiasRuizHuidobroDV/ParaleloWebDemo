@@ -6,6 +6,7 @@ import Hero from '../src/components/Hero';
 import About from '../src/components/About';
 import Services from '../src/components/Services';
 import Portfolio from '../src/components/Portfolio';
+import Testimonials from '../src/components/Testimonials';
 import Footer from '../src/components/Footer';
 import PageDecor from '../src/components/PageDecor';
 
@@ -57,7 +58,7 @@ export default function Home() {
         <About />
         <Services />
         <Portfolio />
-        {/* Testimonials hidden until real client quotes replace the placeholders in src/constants.ts */}
+        <Testimonials />
       </main>
       <Footer />
     </div>

@@ -5,19 +5,23 @@ import styles from './SectionTitle.module.css';
 type Props = {
   word: string;
   color: string;
+  /** Set to false when the section writes its own heading line. */
+  showLabel?: boolean;
 };
 
 const COPIES = 2; // per half; one half must be wider than the screen
 const SECONDS_PER_CHAR = 1.1; // keeps the speed similar for any word length
 
-export default function SectionTitle({ word, color }: Props) {
+export default function SectionTitle({ word, color, showLabel = true }: Props) {
   const duration = COPIES * (word.length + 2) * SECONDS_PER_CHAR;
 
   return (
     <div className="relative z-10 text-center select-none">
-      <p className="text-sm font-bold uppercase tracking-[0.2em]" style={{ color }}>
-        {word}
-      </p>
+      {showLabel && (
+        <p className="text-sm font-bold uppercase tracking-[0.2em]" style={{ color }}>
+          {word}
+        </p>
+      )}
       <h2 className="sr-only">{word}</h2>
       <div aria-hidden className={styles.strip}>
         {/* Two identical halves: sliding by -50% loops with no visible seam. */}

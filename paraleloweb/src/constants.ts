@@ -8,8 +8,8 @@ export const PARALELO_COLORS = {
   red: '#e7503b',
 };
 
-// Video intro above the hero. TODO: replace the placeholder video with the final one.
-export const INTRO_VIDEO = 'portfolio/Motion/WandersailCycles.mp4';
+// Video intro above the hero.
+export const INTRO_VIDEO = 'portfolio/Motion/Demo-Reel-Final_WEB.mp4';
 // One text per scroll, each split into lines.
 export const INTRO_TEXTS = [
   { lines: ['Insights', 'estratégicos', 'relevantes'], color: PARALELO_COLORS.red },
@@ -166,26 +166,42 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/WandersailCycles.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
 ];
 
+// TODO: placeholders. Replace with real client quotes (and their permission) before publishing.
 export const TESTIMONIALS = [
   {
     id: 1,
-    name: 'Juan García',
-    company: 'TechCorp Argentina',
-    text: 'El trabajo de PARALELO transformó completamente nuestra imagen de marca. Profesionales, creativos y muy atentos.',
-    rating: 5,
+    name: 'Nombre Apellido',
+    company: 'Empresa 1',
+    text: 'Acá va el testimonio de un cliente sobre cómo fue trabajar con PARALELO y qué cambió en su marca.',
   },
   {
     id: 2,
-    name: 'María López',
-    company: 'Creative Studio',
-    text: 'Una agencia que entiende lo que necesitas. Excelente comunicación y resultados excepcionales.',
-    rating: 5,
+    name: 'Nombre Apellido',
+    company: 'Empresa 2',
+    text: 'Acá va una opinión corta y directa.',
   },
   {
     id: 3,
-    name: 'Carlos Rodríguez',
-    company: 'Digital Solutions',
-    text: 'PARALELO nos ayudó a llevar nuestra presencia digital al siguiente nivel. Altamente recomendados.',
-    rating: 5,
+    name: 'Nombre Apellido',
+    company: 'Empresa 3',
+    text: 'Acá va un testimonio más largo: qué necesitaba el cliente, cómo fue el proceso, qué le entregamos y qué resultados vio después del lanzamiento.',
+  },
+  {
+    id: 4,
+    name: 'Nombre Apellido',
+    company: 'Empresa 4',
+    text: 'Acá va lo que el cliente destaca de la comunicación y de los tiempos de entrega.',
+  },
+  {
+    id: 5,
+    name: 'Nombre Apellido',
+    company: 'Empresa 5',
+    text: 'Acá va un testimonio sobre un proyecto web o audiovisual en particular.',
+  },
+  {
+    id: 6,
+    name: 'Nombre Apellido',
+    company: 'Empresa 6',
+    text: 'Acá va la recomendación del cliente para quien esté pensando en trabajar con nosotros.',
   },
 ];

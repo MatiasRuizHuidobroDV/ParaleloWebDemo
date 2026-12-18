@@ -1,211 +1,139 @@
 'use client';
 
-import { motion, AnimatePresence, PanInfo } from 'framer-motion';
-import { useState, useEffect, useCallback } from 'react';
+// The section pins to the screen while scrolling and the cards pile up, one per
+// scroll step, over the looping section title.
+// With reduced motion it becomes a plain grid.
+import { motion, useScroll, useTransform, useMotionValueEvent, type MotionValue } from 'framer-motion';
+import { useRef, useState } from 'react';
 import { TESTIMONIALS, PARALELO_COLORS } from '../constants';
 import SectionTitle from './SectionTitle';
-import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+const { cyan, pink, green, gold, blue, red } = PARALELO_COLORS;
 
-  const goNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  }, []);
+// Card backgrounds, each with a text colour that stays readable on it.
+const WORLDS = [
+  { color: blue, ink: 'text-white' },
+  { color: gold, ink: 'text-gray-900' },
+  { color: pink, ink: 'text-gray-900' },
+  { color: green, ink: 'text-white' },
+  { color: cyan, ink: 'text-gray-900' },
+  { color: red, ink: 'text-white' },
+];
 
-  const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
-  }, []);
+// Resting angle of each card in the pile, in degrees.
+const TILTS = [-3, 2.5, -1.5, 3, -2.5, 1];
 
-  const goTo = useCallback((idx: number) => {
-    setCurrentIndex(idx);
-  }, []);
+const SCROLL_PER_CARD = 60; // svh
+const END_HOLD = 40; // svh the full pile stays on screen before unpinning
 
-  // Auto-rotate testimonials with pause on hover
-  useEffect(() => {
-    if (isPaused) return;
-    const interval = setInterval(goNext, 5000);
-    return () => clearInterval(interval);
-  }, [isPaused, goNext]);
+const SUBTITLE = 'Clientes reales, historias reales';
 
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -50) goNext();
-    if (info.offset.x > 50) goPrev();
-  };
+type Testimonial = (typeof TESTIMONIALS)[number];
+
+function Card({ testimonial, index }: { testimonial: Testimonial; index: number }) {
+  const { color, ink } = WORLDS[index % WORLDS.length];
+  return (
+    <figure
+      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-2xl md:p-12 ${ink}`}
+      style={{ backgroundColor: color }}
+    >
+      {/* Soft sheen for depth */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/10" />
+      <div className="relative">
+        <span aria-hidden className="block h-10 font-display text-7xl leading-none md:h-12 md:text-8xl">&ldquo;</span>
+        <blockquote className="mt-2 text-lg font-medium leading-snug md:text-2xl">{testimonial.text}</blockquote>
+      </div>
+      <figcaption className="relative mt-8">
+        <span className="block text-sm font-bold uppercase tracking-[0.2em]">{testimonial.name}</span>
+        <span className="mt-1 block font-display text-2xl">{testimonial.company}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+// A card that slides up from below the screen during its own scroll step.
+function StackedCard({ testimonial, index, step }: { testimonial: Testimonial; index: number; step: MotionValue<number> }) {
+  const tilt = TILTS[index % TILTS.length];
+  // 0 = waiting below, 1 = resting on the pile. The first card starts in place.
+  const arrival = useTransform(step, (s) => Math.min(1, Math.max(0, s - index + 1)));
+  const y = useTransform(arrival, [0, 1], ['100svh', '0svh']);
+  const rotate = useTransform(arrival, [0, 1], [tilt + 12, tilt]);
+
+  return (
+    <motion.li className="[grid-area:1/1]" style={{ y, rotate }}>
+      <Card testimonial={testimonial} index={index} />
+    </motion.li>
+  );
+}
+
+function CardStack() {
+  const ref = useRef<HTMLElement>(null);
+  const last = TESTIMONIALS.length - 1;
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  // Scroll position counted in cards: 0 shows the first, `last` the full pile.
+  const travel = (last * SCROLL_PER_CARD) / (last * SCROLL_PER_CARD + END_HOLD);
+  const step = useTransform(scrollYProgress, [0, travel], [0, last]);
+  useMotionValueEvent(step, 'change', (s) => setActive(Math.round(s)));
 
   return (
     <section
-      className="py-20 md:py-28 px-4 relative overflow-hidden"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
+      id="testimonios"
+      ref={ref}
+      className="relative"
+      style={{ height: `${100 + last * SCROLL_PER_CARD + END_HOLD}svh` }}
     >
-      {/* Background Elements - CSS animated */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className={`absolute top-10 left-10 w-20 h-20 border-2 border-blue-300 rounded-full `}
-        />
-        <div
-          className={`absolute bottom-10 right-10 w-16 h-16 border-2 border-purple-300 rounded-full `}
-        />
-      </div>
+      <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-hidden px-4">
+        <p
+          className="absolute inset-x-4 top-24 text-center text-sm font-bold uppercase tracking-[0.2em]"
+          style={{ color: green }}
+        >
+          {SUBTITLE}
+        </p>
 
-      <div className="-mx-4">
-        <SectionTitle word="Testimonios" color={PARALELO_COLORS.green} />
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Main Testimonial Display */}
-        <div className="relative z-20 max-w-xl mx-auto -mt-[7vw] md:-mt-[12vw]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -100 }}
-              transition={{
-                duration: 0.6,
-                type: "spring",
-                stiffness: prefersReducedMotion ? 300 : 100,
-              }}
-              drag={prefersReducedMotion ? false : "x"}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.2}
-              onDragEnd={handleDragEnd}
-              className="bg-white rounded-3xl shadow-2xl px-16 py-8 md:py-12 text-center relative overflow-hidden"
-            >
-              {/* Background decorative elements - CSS animated */}
-              <div
-                className={`absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full opacity-10`}
-              />
-              <div
-                className={`absolute bottom-8 left-8 w-12 h-12 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-10`}
-              />
-
-              {/* Quote marks */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.3, type: "spring" }}
-                className="text-6xl text-gray-200 mb-6"
-              >
-                &quot;
-              </motion.div>
-
-              {/* Stars */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.4, type: "spring" }}
-                className="flex gap-2 justify-center mb-8"
-              >
-                {[...Array(TESTIMONIALS[currentIndex].rating)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.5 + i * 0.1,
-                      type: "spring",
-                      stiffness: 300
-                    }}
-                    whileHover={{ scale: 1.2, rotate: 10, color: "#fbbf24" }}
-                  >
-                    <Star size={24} className="fill-yellow-400 text-yellow-400" />
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              {/* Text */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-12 italic"
-              >
-                &ldquo;{TESTIMONIALS[currentIndex].text}&rdquo;
-              </motion.p>
-
-              {/* Author */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="flex flex-col items-center"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4 shadow-lg"
-                >
-                  {TESTIMONIALS[currentIndex].name.charAt(0)}
-                </motion.div>
-                <motion.h4
-                  whileHover={{ scale: 1.02 }}
-                  className="text-xl font-bold text-gray-900"
-                >
-                  {TESTIMONIALS[currentIndex].name}
-                </motion.h4>
-                <motion.p
-                  whileHover={{ scale: 1.02 }}
-                  className="text-gray-600 font-medium"
-                >
-                  {TESTIMONIALS[currentIndex].company}
-                </motion.p>
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Buttons */}
-          <motion.button
-            whileHover={{ scale: 1.1, backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
-            whileTap={{ scale: 0.95 }}
-            onClick={goPrev}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
-            aria-label="Anterior testimonio"
-          >
-            <ChevronLeft size={20} className="text-gray-700" />
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.1, backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
-            whileTap={{ scale: 0.95 }}
-            onClick={goNext}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300"
-            aria-label="Siguiente testimonio"
-          >
-            <ChevronRight size={20} className="text-gray-700" />
-          </motion.button>
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
+          <SectionTitle word="Testimonios" color={green} showLabel={false} />
         </div>
 
-        {/* Dots Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          viewport={{ once: true }}
-          className="flex justify-center gap-3 mt-12"
-        >
-          {TESTIMONIALS.map((_, idx) => (
-            <motion.button
-              key={idx}
-              whileHover={{ scale: 1.2 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => goTo(idx)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                idx === currentIndex
-                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 scale-125'
-                  : 'bg-gray-300 hover:bg-gray-400'
-              }`}
-              aria-label={`Ir al testimonio ${idx + 1}`}
+        <ul className="relative z-20 mt-12 grid w-full max-w-xl">
+          {TESTIMONIALS.map((t, i) => (
+            <StackedCard key={t.id} testimonial={t} index={i} step={step} />
+          ))}
+        </ul>
+
+        <div aria-hidden className="absolute bottom-8 z-20 flex gap-3">
+          {TESTIMONIALS.map((t, i) => (
+            <span
+              key={t.id}
+              className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-8' : 'w-2.5 opacity-30'}`}
+              style={{ backgroundColor: green }}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
+}
+
+function CardGrid() {
+  return (
+    <section id="testimonios" className="relative px-4 py-20 md:py-28">
+      <div className="-mx-4">
+        <SectionTitle word="Testimonios" color={green} />
+      </div>
+      <p className="mb-14 mt-6 text-center text-xl text-gray-600">{SUBTITLE}</p>
+      <ul className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {TESTIMONIALS.map((t, i) => (
+          <li key={t.id}>
+            <Card testimonial={t} index={i} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function Testimonials() {
+  return useReducedMotion() ? <CardGrid /> : <CardStack />;
 }
