@@ -1,12 +1,12 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/07tk566fe5e2p.js"
+    "static/chunks/00qo~-xdb_vin.js"
   ],
   "/_error": [
     "static/chunks/0.f6_6icibd~0.js"
   ],
   "/branding/[slug]": [
-    "static/chunks/02txukuoofegd.js"
+    "static/chunks/0kxl~97~aqyom.js"
   ],
   "__rewrites": {
     "afterFiles": [],
