@@ -95,6 +95,8 @@ export interface PortfolioProject {
   description?: string;
   /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
   thumb?: string;
+  /** Mockup shown in the card and modal; `src` is then the plain file, reached with "Ver archivo original". */
+  mockup?: string;
   /** Kept in the repo but never shown on the page. */
   hidden?: boolean;
   /** Shown first and always visible; the rest sit behind "Ver más". */
@@ -136,10 +138,10 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   },
 
   // Selección: featured works, always shown first.
-  { id: 101, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de IlustracionDigitalTP2-AndrésVarela_Mesa de trabajo 1.jpg', thumb: 'portfolio/thumbs/seleccion-1.webp', width: 3508, height: 2481, color: PARALELO_COLORS.cyan },
-  { id: 102, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de PSD FINAL POSTER ABAD PIEIGA 2.jpg', thumb: 'portfolio/thumbs/seleccion-2.webp', width: 1080, height: 1350, color: PARALELO_COLORS.pink },
-  { id: 103, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de T1 ILUSTRACION DIGITAL JPG.jpg', thumb: 'portfolio/thumbs/seleccion-3.webp', width: 594, height: 726, color: PARALELO_COLORS.green },
-  { id: 104, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de TP2 final-Varela-Andrés.jpg', thumb: 'portfolio/thumbs/seleccion-4.webp', width: 2160, height: 2700, color: PARALELO_COLORS.gold },
+  { id: 101, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Boba_Cuadro.jpg', mockup: 'portfolio/Selección/Boba_Cuadro_Mockup.png', thumb: 'portfolio/thumbs/mockup-boba.webp', width: 3508, height: 2481, color: PARALELO_COLORS.cyan },
+  { id: 102, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/IT.jpg', mockup: 'portfolio/Selección/IT_Mockup.jpg', thumb: 'portfolio/thumbs/mockup-it.webp', width: 1080, height: 1350, color: PARALELO_COLORS.pink },
+  { id: 103, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Spiderman.jpg', mockup: 'portfolio/Selección/Spiderman_Mockup.jpg', thumb: 'portfolio/thumbs/mockup-spiderman.webp', width: 594, height: 726, color: PARALELO_COLORS.green },
+  { id: 104, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/NiñoLobo.jpg', mockup: 'portfolio/Selección/NiñoLobo_Mockup.jpg', thumb: 'portfolio/thumbs/mockup-ninolobo.webp', width: 2160, height: 2700, color: PARALELO_COLORS.gold },
   { id: 105, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/Desarollo Multimedial-Varela Andrés-Tarea 2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
   { id: 106, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/INTRO YT SIN SONIDO.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
   { id: 107, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/López_Micaela_P1_Export.mp4', width: 1280, height: 720, color: PARALELO_COLORS.cyan },

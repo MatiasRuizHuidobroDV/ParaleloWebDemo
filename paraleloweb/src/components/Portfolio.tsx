@@ -272,7 +272,10 @@ export default function Portfolio() {
     return () => document.removeEventListener('keydown', onKey);
   }, [modalOpen, step]);
 
+  // Project whose plain (non-mockup) file is currently shown in the modal.
+  const [originalFor, setOriginalFor] = useState<number | null>(null);
   const selectedProject = selected !== null ? PORTFOLIO_PROJECTS.find((p) => p.id === selected) ?? null : null;
+  const showingOriginal = selectedProject !== null && originalFor === selectedProject.id;
 
   const openProject = (id: number, el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
@@ -475,7 +478,18 @@ export default function Portfolio() {
                   <span className="text-sm font-bold uppercase tracking-wider" style={{ color: selectedProject.color }}>
                     {selectedProject.category}
                   </span>
-                  <button ref={closeButtonRef} aria-label="Cerrar" onClick={() => setSelected(null)} className="text-gray-500 hover:text-gray-900 font-bold text-2xl leading-none px-2">×</button>
+                  <div className="flex items-center gap-3">
+                    {selectedProject.mockup && (
+                      <button
+                        type="button"
+                        onClick={() => setOriginalFor(showingOriginal ? null : selectedProject.id)}
+                        className="px-4 py-2 rounded-lg text-sm font-semibold border-2 border-gray-200 text-gray-700 hover:border-gray-400 transition-colors"
+                      >
+                        {showingOriginal ? 'Ver mockup' : 'Ver archivo original'}
+                      </button>
+                    )}
+                    <button ref={closeButtonRef} aria-label="Cerrar" onClick={() => setSelected(null)} className="text-gray-500 hover:text-gray-900 font-bold text-2xl leading-none px-2">×</button>
+                  </div>
                 </div>
                 <div className="relative flex-1 overflow-auto bg-black flex items-center justify-center">
                   <button
@@ -494,8 +508,8 @@ export default function Portfolio() {
                   </button>
                   {/* Keyed so each project starts in the loading state. */}
                   <ModalMedia
-                    key={selectedProject.id}
-                    src={assetSrc(selectedProject.src)}
+                    key={`${selectedProject.id}-${showingOriginal}`}
+                    src={assetSrc(showingOriginal || !selectedProject.mockup ? selectedProject.src : selectedProject.mockup)}
                     type={selectedProject.mediaType}
                     clip={clipFor(selectedProject)}
                     alt={`${selectedProject.category} — proyecto ampliado`}
