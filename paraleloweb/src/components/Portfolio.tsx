@@ -8,11 +8,43 @@ import SectionTitle from './SectionTitle';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { assetPath } from '../utils/assetPath';
 
-function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
+type Clip = { start: number; end: number };
+
+// 3D videos only show this part (in seconds), in a loop.
+const CLIP_3D: Clip = { start: 2.5, end: 4.75 };
+const clipFor = (p: { category: string; clipStart?: number; clipEnd?: number }): Clip | undefined =>
+  p.category !== '3D'
+    ? undefined
+    : { start: p.clipStart ?? CLIP_3D.start, end: p.clipEnd ?? CLIP_3D.end };
+
+// Starts the video at the clip instead of flashing its first frame.
+const clipSrc = (src: string, clip?: Clip) => (clip ? `${src}#t=${clip.start}` : src);
+
+// Checked every frame: `timeupdate` fires too rarely for a short loop.
+function useClipLoop(ref: React.RefObject<HTMLVideoElement | null>, clip?: Clip) {
+  const start = clip?.start;
+  const end = clip?.end;
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || start === undefined || end === undefined) return;
+    let frame = 0;
+    const tick = () => {
+      const t = video.currentTime;
+      // The margin absorbs seeks that land just short of the start.
+      if (!video.seeking && (t >= end || t < start - 0.1)) video.currentTime = start;
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [ref, start, end]);
+}
+
+function MediaSkeleton({ src, type, alt, clip }: { src: string; type: 'image' | 'video'; alt: string; clip?: Clip }) {
   const [loaded, setLoaded] = useState(false);
   const handleLoad = useCallback(() => setLoaded(true), []);
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  useClipLoop(videoRef, clip);
 
   // Media can finish loading before React hydrates, so its load event is missed.
   useEffect(() => {
@@ -53,7 +85,7 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
       ) : (
         <video
           ref={videoRef}
-          src={src}
+          src={clipSrc(src, clip)}
           preload="auto"
           autoPlay
           aria-label={alt}
@@ -69,9 +101,11 @@ function MediaSkeleton({ src, type, alt }: { src: string; type: 'image' | 'video
 }
 
 // Full-size media in the modal, with a spinner until it can be shown.
-function ModalMedia({ src, type, alt }: { src: string; type: 'image' | 'video'; alt: string }) {
+function ModalMedia({ src, type, alt, clip }: { src: string; type: 'image' | 'video'; alt: string; clip?: Clip }) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const imgRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useClipLoop(videoRef, clip);
   const mediaClass = `max-h-[70vh] transition-opacity duration-300 ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`;
 
   // A cached image can be complete before its load handler is attached.
@@ -103,11 +137,13 @@ function ModalMedia({ src, type, alt }: { src: string; type: 'image' | 'video'; 
         />
       ) : (
         <video
-          src={src}
+          ref={videoRef}
+          src={clipSrc(src, clip)}
           controls
           autoPlay
           muted
           playsInline
+          loop={!!clip}
           aria-label={alt}
           onLoadedData={() => setStatus('ready')}
           onError={() => setStatus('error')}
@@ -304,7 +340,7 @@ export default function Portfolio() {
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500" style={{ background: `linear-gradient(135deg, ${project.color}, transparent)` }} />
 
                 <div className="w-full aspect-[4/3] relative overflow-hidden">
-                  <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} alt={project.title ? `Captura de ${project.title}` : `${project.category} — proyecto ${idx + 1}`} />
+                  <MediaSkeleton src={assetSrc(thumbFor(project))} type={project.mediaType} clip={clipFor(project)} alt={project.title ? `Captura de ${project.title}` : `${project.category} — proyecto ${idx + 1}`} />
 
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -434,6 +470,7 @@ export default function Portfolio() {
                     key={selectedProject.id}
                     src={assetSrc(selectedProject.src)}
                     type={selectedProject.mediaType}
+                    clip={clipFor(selectedProject)}
                     alt={`${selectedProject.category} — proyecto ampliado`}
                   />
                 </div>

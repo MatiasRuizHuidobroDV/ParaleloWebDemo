@@ -93,6 +93,9 @@ export interface PortfolioProject {
   description?: string;
   /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
   thumb?: string;
+  // 3D videos: where the looped clip starts/ends (seconds), overriding the default.
+  clipStart?: number;
+  clipEnd?: number;
 }
 
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
@@ -135,11 +138,11 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Hotel Brisa',
     description: 'Sitio de un hotel boutique en Mendoza: habitaciones, comodidades, ubicación, reseñas y reservas.',
   },
-  { id: 1, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', width: 1280, height: 720, color: PARALELO_COLORS.cyan },
+  { id: 1, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.cyan },
   { id: 2, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
   { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
-  { id: 4, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
-  { id: 5, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
+  { id: 4, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
+  { id: 5, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
   { id: 6, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
   { id: 7, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/afiche-final.jpg', width: 1080, height: 1350, color: PARALELO_COLORS.cyan },
   { id: 8, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/ilustraciondigitaltp2-andrsvarelamesa-de-trabajo-1.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.pink },
