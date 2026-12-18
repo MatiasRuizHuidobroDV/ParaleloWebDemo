@@ -152,6 +152,16 @@ export default function VideoIntro() {
         className={`absolute inset-0 bg-slate-950/55 transition-opacity duration-500 motion-reduce:transition-none ${step > 0 ? 'opacity-100' : 'opacity-0'}`}
       />
       <p className="sr-only">{INTRO_TEXTS.map((text) => text.lines.join(' ')).join(' ')}</p>
+      {/* Scroll cue: a mouse outline with a dot that drops, hidden once the texts start */}
+      <div
+        aria-hidden
+        className={`absolute inset-x-0 bottom-6 z-10 flex justify-center pointer-events-none transition-opacity duration-500 motion-reduce:transition-none ${step === 0 ? 'opacity-100' : 'opacity-0'}`}
+      >
+        <svg width="26" height="40" viewBox="0 0 26 40" fill="none" className="text-white/80 drop-shadow">
+          <rect x="1.5" y="1.5" width="23" height="37" rx="11.5" stroke="currentColor" strokeWidth="2" />
+          <circle cx="13" cy="12" r="3" fill="currentColor" className="motion-safe:animate-bounce" />
+        </svg>
+      </div>
       {INTRO_TEXTS.map((text, i) => {
         const position = i + 1 === step ? 'opacity-100' : i + 1 < step ? 'opacity-0 -translate-y-10' : 'opacity-0 translate-y-10';
         return (
