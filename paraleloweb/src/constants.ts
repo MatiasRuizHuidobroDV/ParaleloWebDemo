@@ -93,12 +93,27 @@ export interface PortfolioProject {
   description?: string;
   /** Grid preview image; defaults to portfolio/thumbs/<name>.webp for images. */
   thumb?: string;
+  /** Shown first and always visible; the rest sit behind "Ver más". */
+  featured?: boolean;
   // 3D videos: where the looped clip starts/ends (seconds), overriding the default.
   clipStart?: number;
   clipEnd?: number;
 }
 
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
+  // Selección: featured works, always shown first.
+  { id: 101, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de IlustracionDigitalTP2-AndrésVarela_Mesa de trabajo 1.jpg', thumb: 'portfolio/thumbs/seleccion-1.webp', width: 3508, height: 2481, color: PARALELO_COLORS.cyan },
+  { id: 102, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de PSD FINAL POSTER ABAD PIEIGA 2.jpg', thumb: 'portfolio/thumbs/seleccion-2.webp', width: 1080, height: 1350, color: PARALELO_COLORS.pink },
+  { id: 103, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de T1 ILUSTRACION DIGITAL JPG.jpg', thumb: 'portfolio/thumbs/seleccion-3.webp', width: 594, height: 726, color: PARALELO_COLORS.green },
+  { id: 104, featured: true, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Selección/Copia de TP2 final-Varela-Andrés.jpg', thumb: 'portfolio/thumbs/seleccion-4.webp', width: 2160, height: 2700, color: PARALELO_COLORS.gold },
+  { id: 105, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/Desarollo Multimedial-Varela Andrés-Tarea 2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
+  { id: 106, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/INTRO YT SIN SONIDO.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
+  { id: 107, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/López_Micaela_P1_Export.mp4', width: 1280, height: 720, color: PARALELO_COLORS.cyan },
+  { id: 108, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/WandersailCycles.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
+  { id: 109, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/papas crunch.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
+  { id: 110, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/Selección/video 360 muñequito loop.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
+  { id: 111, featured: true, category: 'Motion', mediaType: 'video', src: 'portfolio/Selección/video 4.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
+
   {
     id: 32,
     category: 'Web',
@@ -138,35 +153,25 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     title: 'Hotel Brisa',
     description: 'Sitio de un hotel boutique en Mendoza: habitaciones, comodidades, ubicación, reseñas y reservas.',
   },
-  { id: 1, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.cyan },
-  { id: 2, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
+  { id: 1, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/piano-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.cyan },
+  { id: 2, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/rendercaon3.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
   { id: 3, category: '3D', mediaType: 'video', src: 'portfolio/3D/RenderK9-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.green },
-  { id: 4, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
-  { id: 5, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
+  { id: 4, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/robotio-new.mp4', clipEnd: 4.55, width: 1280, height: 720, color: PARALELO_COLORS.gold },
+  { id: 5, featured: true, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-carrito-3d.mp4', clipStart: 2.9, clipEnd: 5.15, width: 1280, height: 720, color: PARALELO_COLORS.blue },
   { id: 6, category: '3D', mediaType: 'video', src: 'portfolio/3D/video-patineta-3d.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
   { id: 7, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/afiche-final.jpg', width: 1080, height: 1350, color: PARALELO_COLORS.cyan },
-  { id: 8, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/ilustraciondigitaltp2-andrsvarelamesa-de-trabajo-1.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.pink },
   { id: 9, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/los-increibles-poster.jpg', width: 596, height: 843, color: PARALELO_COLORS.green },
   { id: 10, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/lpez-micaela---copia.jpg', width: 2000, height: 2000, color: PARALELO_COLORS.gold },
   { id: 11, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/parcial-1---lopez-micaela-aylen--2.jpg', width: 1200, height: 1600, color: PARALELO_COLORS.blue },
-  { id: 12, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/psd-final-poster-abad-pieiga-2.jpg', width: 1080, height: 1350, color: PARALELO_COLORS.red },
-  { id: 13, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/t1-ilustracion-digital-jpg.jpg', width: 594, height: 726, color: PARALELO_COLORS.cyan },
   { id: 14, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp-1---andrs-varela-alta-01.jpg', width: 1499, height: 2000, color: PARALELO_COLORS.pink },
   { id: 15, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp1-abad-pieiga---tratamiento-digital-de-la-imagen-ii-jpg.jpg', width: 2000, height: 1600, color: PARALELO_COLORS.green },
-  { id: 16, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp2-final-varela-andrs.jpg', width: 1600, height: 2000, color: PARALELO_COLORS.gold },
   { id: 17, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp3.jpeg', width: 1131, height: 1600, color: PARALELO_COLORS.blue },
   { id: 18, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp4.jpeg', width: 1080, height: 1350, color: PARALELO_COLORS.red },
   { id: 19, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/tp5.jpeg', width: 1280, height: 1600, color: PARALELO_COLORS.cyan },
   { id: 20, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/trabajo-practico-n1---lopez-micaela.jpg', width: 1401, height: 2000, color: PARALELO_COLORS.pink },
   { id: 21, category: 'Gráfico', mediaType: 'image', src: 'portfolio/Grafico/varelaandrstratamientofinal.jpg', width: 2000, height: 1414, color: PARALELO_COLORS.green },
-  { id: 22, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/desarollo-multimedial-varela-andrs-tarea-2.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
   { id: 23, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/infografa-animada.mp4', width: 1280, height: 698, color: PARALELO_COLORS.blue },
-  { id: 24, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/intro-yt-sin-sonido.mp4', width: 1280, height: 720, color: PARALELO_COLORS.red },
-  { id: 25, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/lpezmicaelap1export.mp4', width: 720, height: 1280, color: PARALELO_COLORS.cyan },
-  { id: 26, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/papas-crunch.mp4', width: 1280, height: 720, color: PARALELO_COLORS.pink },
-  { id: 27, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-4.mp4', width: 720, height: 1280, color: PARALELO_COLORS.green },
   { id: 28, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/video-botellas.mp4', width: 1280, height: 720, color: PARALELO_COLORS.gold },
-  { id: 29, category: 'Motion', mediaType: 'video', src: 'portfolio/Motion/WandersailCycles.mp4', width: 1280, height: 720, color: PARALELO_COLORS.blue },
 ];
 
 // TODO: placeholders. Replace with real client quotes (and their permission) before publishing.

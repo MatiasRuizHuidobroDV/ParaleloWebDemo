@@ -176,7 +176,8 @@ function thumbFor(p: { src: string; mediaType: string; thumb?: string }): string
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('Todos');
-  const [visibleCount, setVisibleCount] = useState(6);
+  // Non-featured works revealed by "Ver más" (featured ones are always shown).
+  const [extraCount, setExtraCount] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [cardRects, setCardRects] = useState<Map<number, DOMRect>>(new Map());
   const gridRef = useRef<HTMLDivElement>(null);
@@ -198,7 +199,7 @@ export default function Portfolio() {
   useEffect(() => {
     const onFilter = (e: Event) => {
       setFilter((e as CustomEvent<string>).detail);
-      setVisibleCount(6);
+      setExtraCount(0);
     };
     window.addEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
     return () => window.removeEventListener(PORTFOLIO_FILTER_EVENT, onFilter);
@@ -214,12 +215,23 @@ export default function Portfolio() {
     [filter, shuffled],
   );
 
-  const visible = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
+  // Featured works lead and stay visible. Filters with no featured work
+  // start with their first 6 instead.
+  const { lead, rest } = useMemo(() => {
+    const featured = filtered.filter((p) => p.featured);
+    const others = filtered.filter((p) => !p.featured);
+    return featured.length > 0
+      ? { lead: featured, rest: others }
+      : { lead: others.slice(0, 6), rest: others.slice(6) };
+  }, [filtered]);
 
+  const visible = useMemo(() => [...lead, ...rest.slice(0, extraCount)], [lead, rest, extraCount]);
+  const hasMore = extraCount < rest.length;
+
+  // Arrows in the modal only step through the works on screen.
   const filteredIds: number[] = useMemo(
-    () => filtered.filter((p) => !p.href).map((p) => p.id),
-    [filtered],
+    () => visible.filter((p) => !p.href).map((p) => p.id),
+    [visible],
   );
   const step = useCallback(
     (dir: 1 | -1) => {
@@ -300,7 +312,7 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: idx * 0.1 + 0.7 }}
               viewport={{ once: true }}
-              onClick={() => { setFilter(cat); setVisibleCount(6); }}
+              onClick={() => { setFilter(cat); setExtraCount(0); }}
               whileHover={{ scale: 1.05, boxShadow: '0 10px 20px rgba(0,0,0,0.1)' }}
               whileTap={{ scale: 0.95 }}
               className={`px-6 py-2.5 rounded-lg font-semibold text-base transition-all duration-300 ${
@@ -394,26 +406,24 @@ export default function Portfolio() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </div>
 
-        {hasMore && (
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            viewport={{ once: true }}
-            className="text-center mt-16"
-          >
+          {/* "Ver más" takes the last grid cell, so it follows the final card. */}
+          {hasMore && (
             <motion.button
-              whileHover={{ scale: 1.02 }}
+              type="button"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -4 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => setVisibleCount((c) => c + 6)}
-              className="px-8 py-3.5 rounded-lg font-semibold text-white text-base transition-all duration-300 shadow-md bg-gray-900 hover:bg-gray-700"
+              onClick={() => setExtraCount((c) => c + 6)}
+              className="h-full min-h-[12rem] flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 bg-white text-gray-900 font-semibold text-lg shadow-md hover:border-gray-900 hover:shadow-xl transition-colors duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500"
             >
-              Cargar Más Proyectos
+              <span className="text-3xl leading-none" aria-hidden="true">+</span>
+              Ver más
             </motion.button>
-          </motion.div>
-        )}
+          )}
+        </div>
 
         {/* Modal - scales from clicked card position */}
         <AnimatePresence>
